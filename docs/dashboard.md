@@ -1,6 +1,6 @@
 # Dashboard executivo (AI/BI do Databricks)
 
-Nome: **Passos Mágicos — Painel Executivo** (id `01f1fd4d89361f8eabb7f26b6c192b93`, workspace Free Edition). Estado: **rascunho**; não foi publicado nem compartilhado.
+Nome: **Passos Mágicos — Painel Executivo** (id `01f1fd4d89361f8eabb7f26b6c192b93`, workspace Free Edition). Estado: **publicado em 21/12/2026** (modo padrão "Share data permission": os visualizadores consultam com a credencial de quem publicou; sem notificação nem agendamento). Compartilhamento mantido no padrão (só o dono e os administradores do workspace), porque a Free Edition não oferece link público. Evidência: `evidencias/dashboard_publicado.jpg`.
 Gerado pelo assistente de IA do próprio Databricks a partir de uma especificação em português, corrigido em uma segunda rodada e conferido manualmente contra os números do SQL de referência.
 
 ## Estrutura
@@ -45,4 +45,4 @@ Detalhes de leitura: as taxas por faixa de prioridade em 2023 têm poucos alunos
 - Os gráficos da página 4 usam a paleta padrão do Databricks, sem as cores da minha análise; por exemplo, "Superestima" aparece em verde, o que pode sugerir algo positivo.
 - O gráfico de pedras conta todos os alunos com pedra (todos os grupos); os de defasagem e as médias usam só o grupo regular. As caixas de leitura explicam isso.
 - Comparações de fase entre 2024 e 2025 usam a equivalência do documento PEDE e exigem cautela (nota na página 2).
-- Rascunho: para o avaliador abrir por link seria preciso publicar e compartilhar, o que ainda não foi feito e depende da sua decisão. Evidências visuais em `evidencias/dashboard_*.jpg`.
+- Acesso: o dashboard está publicado, mas só abre para quem tiver login com acesso ao workspace (Free Edition, uma conta). Por isso as evidências visuais ficam em `evidencias/dashboard_*.jpg` e na apresentação; quem precisar abrir ao vivo deve ser adicionado pelo dono no botão Share.

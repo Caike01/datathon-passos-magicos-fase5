@@ -1,6 +1,6 @@
 # Resultado da validação da Genie (Req. 3)
 
-Agente: "Annual Gold KPI Trends and Student Progress Analysis" (nome gerado pelo Databricks), 6 views da camada ouro, Serverless Starter Warehouse, Databricks Free Edition.
+Agente: "Annual Gold KPI Trends and Student Progress Analysis" (nome gerado pelo Databricks na época dos testes; em 21/12/2026, depois dos testes, foi renomeado para "Passos Mágicos — Genie (Datathon Fase 5)" e ganhou descrição em português, sem mudar tabelas, instruções, exemplos nem benchmarks; por isso os prints dos runs mostram o nome antigo), 6 views da camada ouro, Serverless Starter Warehouse, Databricks Free Edition.
 Método: 16 benchmarks cadastrados na aba Benchmark (10 com SQL de referência, 6 de limite só com critério de avaliação). Cada run executa as 16 perguntas na Genie e um juiz de LLM do Databricks classifica a resposta como Good ou Bad, lendo o SQL gerado, o resultado e a resposta final.
 O SQL de referência e os valores esperados estão em `genie/benchmarks.sql` e `genie/validacao_genie.md`; foram conferidos contra pandas e contra o próprio Databricks antes do teste.
 

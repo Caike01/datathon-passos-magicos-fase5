@@ -10,10 +10,8 @@ Validadas com o grupo em 21/12/2026 ("recomendações ok").
 | D4 | `INCLUIR` vira nulo; > 10 truncado só na ouro; zeros sinalizados e mantidos | Bruto preservado e rastreável |
 | D5 | Casa Mágica, Universitário e Formado ficam fora das comparações por fase, mas entram nas contagens | Fórmula do INDE própria (Fase 11) e ausência de indicadores (universitários 2023) |
 | D6 | Dados brutos e tabelas por aluno não vão para o GitHub público; só código, SQL, documentação e agregados | Menores de idade; base tem data de nascimento, escola e, em 2025, nomes de avaliadores |
+| D7 | Usar `fase_equiv` (tabela de equivalência do documento PEDE) para comparar fases entre 2024 e 2025, mantendo 2025 destacado (`estrutura_fases` visível) | Aceita pelo grupo ("D7 ok", 21/12/2026). A análise da Q11 mostrou depois que a **defasagem** de 2025 não é comparável com a dos anos anteriores; por isso ela é tratada como alerta, não como tendência |
 
-## Achados a investigar na análise (não são conclusões)
-- A defasagem severa vai de 0,3% (2024) para 7,2% (2025) nos registros do grupo regular. A reestruturação de fases e a nova tabela de idade ideal de 2025 podem explicar parte disso; precisa ser testado antes de qualquer leitura pedagógica.
-- IDA médio cai de 6,4 (2024) para 5,9 (2025). Mesma cautela.
-
-## Pendências de validação
-- D7: aceitar `fase_equiv` (tabela do documento) para comparar fases entre 2024 e 2025, mantendo 2025 destacado, ou analisar 2025 separado.
+## Achados que eram "a investigar" e foram resolvidos na análise
+- A defasagem severa de 0,3% (2024) para 7,2% (2025) reflete, em grande parte, a nova tabela de fases e de idade ideal de 2025 (Q11: fase efetiva +2,22 e fase ideal +2,78 para os mesmos alunos, contra cerca de +0,7 e +0,5 nos anos anteriores).
+- A queda do IDA médio (6,4 para 5,9) é consistente nos mesmos alunos em 2024 e 2025 (Q2); a causa não é separável com os dados.

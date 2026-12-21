@@ -14,6 +14,9 @@ src/                       código Python
   analise.py                 análise das 11 perguntas do enunciado (tabelas, gráficos, relatório numérico)
   gerar_genie.py             roda benchmarks e exemplos em sqlite, confere com pandas, gera comentários e validação
   gerar_apresentacao.py      monta a apresentação gerencial (PPTX com gráficos nativos)
+  gerar_figuras_documento.py figuras do documento completo (fluxo, perfil da prata, testes, slides)
+  gerar_documento.py         converte docs/DOCUMENTO_COMPLETO_PROJETO.md em DOCX (o PDF sai do Word)
+  montar_entrega.py          monta a pasta de entrega fora do repositório (TXT de links, checklist, cópias)
 sql/                       camada analítica (Spark SQL, Databricks)
   03_gold.sql                7 views da camada ouro
   04_comentarios.sql         descrições de tabela e de 96 colunas (metadados que o Genie lê)
@@ -32,7 +35,9 @@ docs/                      documentação
   dashboard.md               desenho do dashboard (páginas, datasets, filtros)
   analise_resultados.md      resultados interpretados das 11 perguntas e recomendações
   analise/                   tabelas (csv), gráficos (png) e relatorio_numerico.txt
-  DOCUMENTO_COMPLETO_PROJETO.md/.docx/.pdf   documento com todo o desenvolvimento, passo a passo e caminhos
+  DOCUMENTO_COMPLETO_PROJETO.md/.docx/.pdf   documento com todo o desenvolvimento, passo a passo com imagens e caminhos
+  figuras_documento/         figuras geradas para o documento completo
+  exportar_documento.ps1     atualiza o sumário e exporta o DOCX para PDF (Word)
 apresentacao/              apresentação gerencial (pptx e pdf) e script de exportação
 evidencias/                prints do dashboard e das validações do Genie
 tests/                     testes da ouro contra pandas (sqlite3)

@@ -1,7 +1,7 @@
 # Perguntas sugeridas para gestores (Req. 2)
 
 Perguntas que a gestão da Passos Mágicos faria, agrupadas pelos tipos pedidos no enunciado.
-As 6 primeiras vão como "sample questions" na página inicial da Genie; as demais ficam como banco de apoio.
+As 6 primeiras estão cadastradas na Genie em Configure > About > Common questions (aparecem na página inicial; evidência em `evidencias/genie_perguntas_sugeridas.jpg`); as demais ficam como banco de apoio.
 Nenhuma é igual a uma pergunta de benchmark (`genie/benchmarks.sql`).
 
 ## Perguntas da página inicial
