@@ -200,8 +200,9 @@ Tudo foi feito em 21/12/2026. A ordem importa: cada etapa só começou depois de
 
 ### Etapa 7 — Apresentação gerencial
 - `src/gerar_apresentacao.py` monta 17 slides com gráficos nativos do PowerPoint e notas do apresentador. O PDF e as imagens para conferência saem do PowerPoint (`apresentacao/exportar.ps1`).
-- Ordem: capa, resumo, base, IDA, IEG, decomposição do INDE, IAA, IPP/IPV/IPS, defasagem de 2025, efetividade do programa, regra de risco, 7 ações, do painel à Genie, validação da Genie, limitações, 3 decisões e anexo.
-- Defeitos de layout corrigidos após conferir cada slide (palavra solta na capa, legenda sobreposta, barra negativa invisível, texto sobre o print, entre outros).
+- Ordem: capa, principais conclusões, base de dados, IDA, IEG, composição do INDE, IAA, IPP/IPV/IPS, defasagem de 2025, efetividade do programa, regra de prioridade, recomendações, do dashboard à Genie, validação da Genie, limitações, decisões propostas e anexo.
+- Padrão visual institucional: fundo branco, uma só fonte (Calibri), paleta contida (azul, vermelho de alerta e cinzas, validada para daltonismo), tabelas com linhas finas e fontes citadas em cada slide. A primeira versão tinha um visual de cartões e círculos numerados que foi substituído por este.
+- Cada slide foi conferido nas imagens exportadas; os defeitos de layout encontrados (títulos longos, textos próximos à fonte, sombra nas linhas finas) foram corrigidos.
 
 ![Os 17 slides da apresentação gerencial](figuras_documento/fig_07_slides.png)
 
