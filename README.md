@@ -1,6 +1,6 @@
 # Datathon Passos Mágicos (PosTech DTAT, Fase 5)
 
-Análise dos dados da Associação Passos Mágicos (base PEDE 2022 a 2025) com camada analítica em Databricks, dashboard AI/BI, agente Genie validado e apresentação gerencial.
+Análise dos dados da Associação Passos Mágicos (base PEDE 2022 a 2025) com camada analítica em Databricks, dashboard AI/BI, agente Genie validado e relatório gerencial.
 
 Repositório: https://github.com/Caike01/datathon-passos-magicos-fase5
 
@@ -13,7 +13,9 @@ src/                       código Python
   pede_prep.py               base bruta (xlsx) -> camada prata (aluno-ano) + relatório de qualidade
   analise.py                 análise das 11 perguntas do enunciado (tabelas, gráficos, relatório numérico)
   gerar_genie.py             roda benchmarks e exemplos em sqlite, confere com pandas, gera comentários e validação
-  gerar_apresentacao.py      monta a apresentação gerencial (PPTX com gráficos nativos)
+  gerar_figuras_relatorio.py gráficos do relatório gerencial (a partir de docs/analise/)
+  gerar_relatorio.py         monta o relatório gerencial em Word (item 6 do enunciado)
+  gerar_apresentacao.py      monta os slides de apoio (PPTX com gráficos nativos)
   gerar_figuras_documento.py figuras do documento completo (fluxo, perfil da prata, testes, slides)
   gerar_documento.py         converte docs/DOCUMENTO_COMPLETO_PROJETO.md em DOCX (o PDF sai do Word)
   montar_entrega.py          monta a pasta de entrega fora do repositório (TXT de links, checklist, cópias)
@@ -38,7 +40,8 @@ docs/                      documentação
   DOCUMENTO_COMPLETO_PROJETO.md/.docx/.pdf   documento com todo o desenvolvimento, passo a passo com imagens e caminhos
   figuras_documento/         figuras geradas para o documento completo
   exportar_documento.ps1     atualiza o sumário e exporta o DOCX para PDF (Word)
-apresentacao/              apresentação gerencial (pptx e pdf) e script de exportação
+relatorio/                 relatório gerencial (docx e pdf), com as figuras em relatorio/figuras/ (item 6 do enunciado)
+apresentacao/              slides de apoio (pptx e pdf) e script de exportação
 evidencias/                prints do dashboard e das validações do Genie
 tests/                     testes da ouro contra pandas (sqlite3)
 data/                      NÃO versionada (ver abaixo)
@@ -58,7 +61,7 @@ A camada prata gerada (`data/derived/silver_aluno_ano.csv`) também fica só loc
 4. `python tests/test_gold_sqlite.py` valida a ouro localmente (8 testes contra pandas).
 5. `python src/analise.py` gera tabelas e gráficos em `docs/analise/`.
 6. `python src/gerar_genie.py` confere benchmarks e exemplos e regenera `sql/04_comentarios.sql` e `genie/validacao_genie.md`.
-7. `python src/gerar_apresentacao.py` monta o PPTX (o PDF sai do PowerPoint via `apresentacao/exportar.ps1`, só em Windows).
+7. `python src/gerar_figuras_relatorio.py` e `python src/gerar_relatorio.py` montam o relatório gerencial; o PDF sai do Word via `docs/exportar_documento.ps1`. `python src/gerar_apresentacao.py` monta os slides de apoio (PDF via `apresentacao/exportar.ps1`). A exportação para PDF só funciona em Windows com o Office.
 
 No Databricks (Free Edition, catálogo `workspace`, esquema `passos_magicos`):
 

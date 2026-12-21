@@ -41,7 +41,7 @@ Detalhes de leitura: as taxas por faixa de prioridade em 2023 têm poucos alunos
 | Título salvo com sufixo de data | Renomeado manualmente |
 
 ## Limitações
-- **Cobertura:** Q1 a Q7, Q9 e Q10 têm widgets. A decomposição do INDE (Q8) e os insights (Q11) ficam no relatório e na apresentação, não no dashboard.
+- **Cobertura:** Q1 a Q7, Q9 e Q10 têm widgets. A decomposição do INDE (Q8) e os insights (Q11) ficam no relatório gerencial, não no dashboard.
 - Os gráficos da página 4 usam a paleta padrão do Databricks, sem as cores da minha análise; por exemplo, "Superestima" aparece em verde, o que pode sugerir algo positivo.
 - O gráfico de pedras conta todos os alunos com pedra (todos os grupos); os de defasagem e as médias usam só o grupo regular. As caixas de leitura explicam isso.
 - Comparações de fase entre 2024 e 2025 usam a equivalência do documento PEDE e exigem cautela (nota na página 2).

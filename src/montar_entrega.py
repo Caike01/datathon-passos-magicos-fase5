@@ -1,6 +1,6 @@
-"""Monta a pasta ../2_ENTREGA_APP_POS (o que vai para o aplicativo da pós).
+﻿"""Monta a pasta ../2_ENTREGA_APP_POS (o que vai para o aplicativo da pós).
 
-Cria: 01_ENTREGA_LINKS.txt, 02_DOCUMENTO_COMPLETO_DO_PROJETO.docx/.pdf, 03_APRESENTACAO_GERENCIAL/, 04_EVIDENCIAS/,
+Cria: 01_ENTREGA_LINKS.txt, 02_DOCUMENTO_COMPLETO_DO_PROJETO.docx/.pdf, 03_RELATORIO_GERENCIAL/, 04_EVIDENCIAS/,
 05_VIDEO/ e CHECKLIST_ENTREGA.md.
 
 O endereço real do workspace do Databricks não fica no repositório: informe nas variáveis de ambiente
@@ -73,9 +73,9 @@ Grupo: [PREENCHER com os nomes do grupo]
    Print do run 1 (13/16) .... {BLOB}evidencias/genie_benchmark_run1_13de16_81pct.jpg
    Print do run 2 (16/16) .... {BLOB}evidencias/genie_benchmark_run2_16de16_100pct.jpg
 
-6. APRESENTAÇÃO GERENCIAL (storytelling, resultados, recomendações e limitações)
-   PDF ....................... {BLOB}apresentacao/Passos_Magicos_Datathon_Fase5.pdf
-   PPTX ...................... {BLOB}apresentacao/Passos_Magicos_Datathon_Fase5.pptx
+6. APRESENTAÇÃO GERENCIAL (relatório em formato de documento: storytelling, resultados, recomendações e limitações)
+   Relatório (PDF) ........... {BLOB}relatorio/Relatorio_Gerencial_Passos_Magicos.pdf
+   Relatório (DOCX) .......... {BLOB}relatorio/Relatorio_Gerencial_Passos_Magicos.docx
 
 7. VÍDEO DEMONSTRATIVO (até 5 minutos, com pelo menos uma pessoa do grupo)
    [PENDENTE: colar aqui o link do vídeo depois de gravar]
@@ -83,7 +83,7 @@ Grupo: [PREENCHER com os nomes do grupo]
 OBSERVAÇÃO SOBRE O ACESSO
 Os links do Databricks (itens 2, 3 e 4) abrem somente para quem tem login com acesso ao workspace (Databricks Free Edition,
 que não oferece link público). Por isso há prints de cada página do dashboard e da Genie no GitHub (itens 3, 4 e 5), a
-apresentação traz os resultados e o documento completo descreve cada etapa com imagens.
+relatório gerencial traz os resultados e o documento completo descreve cada etapa com imagens.
 """
 
 
@@ -95,7 +95,7 @@ Esta pasta contém o que vai para o aplicativo da pós. O desenvolvimento (códi
 |---|---|
 | `01_ENTREGA_LINKS.txt` | O arquivo TXT com todos os links, que o enunciado pede |
 | `02_DOCUMENTO_COMPLETO_DO_PROJETO.docx` e `.pdf` | Conceitos, passo a passo com imagens, resultados, entregáveis e todos os caminhos |
-| `03_APRESENTACAO_GERENCIAL\\` | Apresentação em PPTX e PDF (17 slides) |
+| `03_RELATORIO_GERENCIAL\\` | Relatório gerencial (item 6 do enunciado) em DOCX e PDF |
 | `04_EVIDENCIAS\\` | Prints do dashboard, da Genie, do catálogo e do GitHub |
 | `05_VIDEO\\` | Colocar aqui o vídeo (ou um arquivo com o link) |
 
@@ -103,17 +103,17 @@ Esta pasta contém o que vai para o aplicativo da pós. O desenvolvimento (códi
 
 - [ ] Gravar o vídeo de até 5 minutos, com pelo menos uma pessoa do grupo (roteiro em `05_VIDEO\\LEIA-ME_VIDEO.txt`).
 - [ ] Colar o link do vídeo no item 7 de `01_ENTREGA_LINKS.txt`.
-- [ ] Preencher o nome do grupo no início de `01_ENTREGA_LINKS.txt` e incluir os nomes na capa da apresentação.
+- [ ] Preencher o nome do grupo no início de `01_ENTREGA_LINKS.txt` e incluir os nomes na capa do relatório.
 - [ ] Informar o prazo e conferir se ainda dá tempo.
 - [ ] Enviar `01_ENTREGA_LINKS.txt` no aplicativo da pós.
 
 ## Já feito
 
-- [x] Repositório público no GitHub com código, SQL, testes, documentação, evidências e apresentação.
+- [x] Repositório público no GitHub com código, SQL, testes, documentação, evidências e relatório gerencial.
 - [x] Camada analítica no Databricks (esquema `workspace.passos_magicos`: tabela prata e 7 views ouro, com descrições dos campos).
 - [x] Dashboard AI/BI publicado (4 páginas, 3 filtros).
 - [x] Genie configurada e validada (16 perguntas: 13 de 16 no primeiro teste e 16 de 16 depois dos ajustes).
-- [x] Apresentação gerencial (PPTX e PDF).
+- [x] Relatório gerencial em formato de documento (DOCX e PDF).
 - [x] Documento completo do projeto.
 
 ## Atenção
@@ -146,11 +146,14 @@ def main():
     completo = bool(ws and org)
     if not completo:
         print("AVISO: DATABRICKS_WORKSPACE/DATABRICKS_ORG não definidas; o TXT sai com <WORKSPACE> e <ORG>.")
-    for sub in ("03_APRESENTACAO_GERENCIAL", "04_EVIDENCIAS", "05_VIDEO"):
+    antiga = DEST / "03_APRESENTACAO_GERENCIAL"  # versão anterior da entrega (slides); o item 6 agora é o relatório
+    if antiga.exists():
+        shutil.rmtree(antiga)
+    for sub in ("03_RELATORIO_GERENCIAL", "04_EVIDENCIAS", "05_VIDEO"):
         (DEST / sub).mkdir(parents=True, exist_ok=True)
 
-    for arq in ("Passos_Magicos_Datathon_Fase5.pptx", "Passos_Magicos_Datathon_Fase5.pdf"):
-        shutil.copy2(RAIZ / "apresentacao" / arq, DEST / "03_APRESENTACAO_GERENCIAL" / arq)
+    for arq in ("Relatorio_Gerencial_Passos_Magicos.docx", "Relatorio_Gerencial_Passos_Magicos.pdf"):
+        shutil.copy2(RAIZ / "relatorio" / arq, DEST / "03_RELATORIO_GERENCIAL" / arq)
     for img in sorted((RAIZ / "evidencias").glob("*.jpg")):
         shutil.copy2(img, DEST / "04_EVIDENCIAS" / img.name)
 

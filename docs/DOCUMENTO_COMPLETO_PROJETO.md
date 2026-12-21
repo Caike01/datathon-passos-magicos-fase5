@@ -14,7 +14,7 @@ Conceitos, passo a passo, resultados, entregáveis e onde está cada arquivo. Es
 - Dashboard AI/BI com 4 páginas e 3 filtros globais, **publicado**.
 - Agente Genie sobre 6 views, com instruções, 6 perguntas sugeridas, 7 consultas de exemplo e 16 benchmarks: **13 de 16 (81%) na primeira execução e 16 de 16 (100%) após ajustar as instruções**.
 - Análise das 11 perguntas do enunciado, com estatística explicada e limites declarados.
-- Apresentação gerencial de 17 slides (PPTX e PDF) e repositório no GitHub.
+- Relatório gerencial em formato de documento (21 páginas, DOCX e PDF), com storytelling, resultados, recomendações e limitações; uma apresentação em slides de apoio; e repositório no GitHub.
 
 **O que os dados mostram (resumo).**
 1. O desempenho acadêmico (IDA) caiu de forma consistente em 2024 (−0,45) e 2025 (−0,58) **nos mesmos alunos**; a alta aparente de 2023 foi efeito de quem entrou e saiu da base.
@@ -24,7 +24,7 @@ Conceitos, passo a passo, resultados, entregáveis e onde está cada arquivo. Es
 5. A defasagem severa salta de 0,3% (2024) para 7,2% (2025), mas **isso não é comparável**: a numeração das fases mudou em 2025. Tratar como alerta, não como piora comprovada.
 6. Uma regra simples de prioridade (4 sinais) separa bem quem corre risco de cair para Quartzo: 30,6% dos de prioridade alta contra 4,6% dos de prioridade baixa (teste 2024→2025). Em 2025 há 157 alunos em prioridade alta e 103 em média. Um modelo estatístico não melhorou a regra (AUC 0,842 contra 0,836 só com o INDE).
 
-**Estado.** Tudo o que o enunciado pede está pronto, **exceto o vídeo** (o grupo grava). Faltam também informar o prazo e os nomes do grupo (a capa da apresentação está sem nomes).
+**Estado.** Tudo o que o enunciado pede está pronto, **exceto o vídeo** (o grupo grava). Faltam também informar o prazo e os nomes do grupo (a capa do relatório está sem nomes).
 
 ## 2. Exigências do enunciado e onde cada uma foi atendida
 
@@ -37,7 +37,7 @@ Conceitos, passo a passo, resultados, entregáveis e onde está cada arquivo. Es
 | 3 | Dashboard executivo | AI/BI Dashboard de 4 páginas, filtros Gênero, Ano e Tipo de Instituição | Seção 10.3; `docs/dashboard.md`; `evidencias/dashboard_*.jpg` | Pronto (publicado) |
 | 4 | Genie configurado | Instruções, descrição, 6 tabelas/views, 7 exemplos SQL, 6 perguntas sugeridas | Seção 10.3; `genie/`; `evidencias/genie_*.jpg` | Pronto |
 | 5 | Validação do Genie | 16 perguntas testadas contra SQL de referência; divergências analisadas e corrigidas | `genie/resultados_validacao.md`; `genie/validacao_genie.md`; `evidencias/genie_benchmark_*.jpg` | Pronto |
-| 6 | Apresentação gerencial | 17 slides com storytelling, resultados, recomendações e limitações | `apresentacao/Passos_Magicos_Datathon_Fase5.pptx` e `.pdf` | Pronto |
+| 6 | Apresentação gerencial | Relatório em formato de documento (21 páginas) com storytelling, resultados, recomendações e limitações | `relatorio/Relatorio_Gerencial_Passos_Magicos.pdf` e `.docx` (slides de apoio em `apresentacao/`) | Pronto |
 | 7 | Vídeo de até 5 minutos | Gravação com pelo menos uma pessoa do grupo, mostrando o dashboard, uma exploração no Genie e os insights | Roteiro sugerido na seção 12 | **Pendente (o grupo grava)** |
 
 ### 2.2 Requisitos da Genie
@@ -47,16 +47,16 @@ Conceitos, passo a passo, resultados, entregáveis e onde está cada arquivo. Es
 | 1. Contexto e semântica de negócio | Dicionário de indicadores, fórmulas, granularidade, relacionamento entre tabelas e limites de leitura; virou instruções e descrições de campo da Genie | `docs/dicionario_metricas.md`; `genie/instrucoes_gerais.md`; `sql/04_comentarios.sql` |
 | 2. Perguntas de negócio preparadas | 6 perguntas na página inicial da Genie e um banco de apoio por tipo (comparação entre anos, por fase, entre grupos, indicadores associados, risco) | `genie/perguntas_sugeridas.md` |
 | 3. Validação das respostas | 16 benchmarks, 10 com SQL de referência e 6 de limite, executados duas vezes, com análise de divergências | `genie/resultados_validacao.md` |
-| 4. Exploração além do dashboard | Fluxo painel → pergunta na Genie → hipótese, demonstrado no slide 13 da apresentação | `apresentacao/` (slide 13) |
+| 4. Exploração além do dashboard | Fluxo painel → pergunta na Genie → hipótese, demonstrado na seção 4.3 do relatório gerencial | `relatorio/` (seção 4.3) |
 
 ### 2.3 Critérios de avaliação (pesos do enunciado)
 
 | Critério | Peso | Onde está a evidência |
 |---|---|---|
-| Análise e visão de negócio | 25% | `docs/analise_resultados.md`; seção 7; slides 2 a 12 |
-| Dashboard e storytelling | 20% | Dashboard publicado; `docs/dashboard.md`; slide 13 |
+| Análise e visão de negócio | 25% | `docs/analise_resultados.md`; relatório, seções 1, 3 e 5 |
+| Dashboard e storytelling | 20% | Dashboard publicado; `docs/dashboard.md`; relatório, seção 4.1 |
 | Databricks e SQL | 20% | `sql/03_gold.sql`, `04_comentarios.sql`, `05_dashboard_datasets_pagina4.sql`; `tests/` |
-| Genie e validação | 20% | `genie/`; slide 14 |
+| Genie e validação | 20% | `genie/`; relatório, seção 4.2 |
 | Qualidade e reprodutibilidade | 15% | README, `requirements.txt`, `docs/decisoes_tecnicas.md`, `docs/dq_checks.csv`, testes |
 
 ## 3. Conceitos
@@ -130,7 +130,7 @@ Tudo foi feito em 21/12/2026. A ordem importa: cada etapa só começou depois de
 ### Etapa 0 — Entender o enunciado e confirmar padrões
 - Li o PDF do Datathon, extraí os 7 entregáveis, os 4 requisitos da Genie, as 11 perguntas e os critérios de avaliação.
 - Com a autorização do grupo, baixei os dois arquivos oficiais (base e documento "Pontos importantes") do repositório da FIAP para `data/raw/`.
-- Padrões confirmados: entrega em PPTX e PDF; vídeo com alguém aparecendo; evidências por prints além de links; texto em português; modelo preditivo decidido só depois de ver se há dados para ele.
+- Padrões confirmados: entrega da apresentação gerencial (PPTX e PDF na primeira versão; depois substituída por um relatório em formato de documento, ver Etapa 7); vídeo com alguém aparecendo; evidências por prints além de links; texto em português; modelo preditivo decidido só depois de ver se há dados para ele.
 - **Resultado:** lista de exigências (seção 2) e perfil inicial dos dados. O diagrama abaixo mostra o fluxo completo da solução e a que etapa pertence cada peça.
 
 ![Fluxo da solução, com o número da etapa de cada peça](figuras_documento/fig_00_fluxo_solucao.png)
@@ -198,20 +198,21 @@ Tudo foi feito em 21/12/2026. A ordem importa: cada etapa só começou depois de
 
 ![Página 4 do dashboard: alunos por faixa de prioridade e percentual que passa a Quartzo](../evidencias/dashboard_p4_risco.jpg)
 
-### Etapa 7 — Apresentação gerencial
-- `src/gerar_apresentacao.py` monta 17 slides com gráficos nativos do PowerPoint e notas do apresentador. O PDF e as imagens para conferência saem do PowerPoint (`apresentacao/exportar.ps1`).
-- Ordem: capa, principais conclusões, base de dados, IDA, IEG, composição do INDE, IAA, IPP/IPV/IPS, defasagem de 2025, efetividade do programa, regra de prioridade, recomendações, do dashboard à Genie, validação da Genie, limitações, decisões propostas e anexo.
-- Padrão visual institucional: fundo branco, uma só fonte (Calibri), paleta contida (azul, vermelho de alerta e cinzas, validada para daltonismo), tabelas com linhas finas e fontes citadas em cada slide. A primeira versão tinha um visual de cartões e círculos numerados que foi substituído por este.
-- Cada slide foi conferido nas imagens exportadas; os defeitos de layout encontrados (títulos longos, textos próximos à fonte, sombra nas linhas finas) foram corrigidos.
+### Etapa 7 — Relatório gerencial
+- A primeira versão do item 6 foi uma apresentação em slides (17 slides, `src/gerar_apresentacao.py`). A forma esperada pela banca é um documento, então o item passou a ser um **relatório gerencial** em Word e PDF: capa, sumário, 6 seções, 3 anexos, 13 figuras e 12 tabelas numeradas, com fonte em cada figura e tabela. A apresentação em slides ficou como material de apoio (por exemplo, para o vídeo) em `apresentacao/`.
+- O relatório é gerado por `src/gerar_figuras_relatorio.py` (gráficos a partir das tabelas de `docs/analise/`) e `src/gerar_relatorio.py` (documento Word); o PDF sai do Word (`docs/exportar_documento.ps1`).
+- Estrutura: 1. Sumário executivo; 2. Contexto, dados e método; 3. Resultados da análise (as 11 perguntas); 4. Dashboard e Genie como apoio à decisão; 5. Recomendações; 6. Limitações; Anexos A (decisões técnicas), B (qualidade dos dados) e C (reprodutibilidade e localização dos arquivos).
+- Padrão visual institucional: fundo branco, fonte única (Calibri), texto corrido, paleta contida (azul, vermelho de alerta e cinzas, validada para daltonismo) e tabelas com linhas finas. Os textos foram escritos em linguagem direta, sem travessões e sem frases de efeito.
+- Cada página foi conferida nas imagens exportadas; os ajustes feitos incluíram a numeração cruzada de figuras e tabelas, o sumário executivo em uma página e a remoção da faixa de aviso do console nas capturas de tela.
 
-![Os 17 slides da apresentação gerencial](figuras_documento/fig_07_slides.png)
+![As 21 páginas do relatório gerencial](figuras_documento/fig_07_relatorio.png)
 
 ### Etapa 8 — Organizar, publicar e documentar
 - Pastas separadas: `1_DESENVOLVIMENTO` (tudo o que foi feito; é o repositório) e `2_ENTREGA_APP_POS` (o que vai para o aplicativo da pós).
 - Verificação de privacidade antes de subir: nenhum e-mail, token, identificador de aluno ou dado pessoal nos arquivos versionados; `data/` fica só no computador.
 - GitHub: repositório público criado e enviado (72 arquivos no primeiro envio, nenhum da pasta `data/`). Databricks: dashboard publicado; Genie finalizada (nome, descrição, perguntas sugeridas). Arquivo TXT de links e este documento.
 
-![Repositório no GitHub (ramo main, pastas apresentacao, docs, evidencias, genie, sql, src e tests)](../evidencias/github_repositorio.jpg)
+![Repositório no GitHub (ramo main, pastas apresentacao, docs, evidencias, genie, relatorio, sql, src e tests)](../evidencias/github_repositorio.jpg)
 
 ![Dashboard publicado no Databricks (versão publicada, atualizada há 10 segundos no momento da captura)](../evidencias/dashboard_publicado.jpg)
 
@@ -239,9 +240,9 @@ Tudo foi feito em 21/12/2026. A ordem importa: cada etapa só começou depois de
 | Genie errou 3 de 16 no primeiro teste | Instruções reescritas (v2) para contagem simples, fase de um só ano e causalidade; 16 de 16 no segundo teste |
 | Gráfico do dashboard somava variações de indicadores diferentes | Trocado por barras agrupadas |
 | O script Python contava IPV ausente como "abaixo do corte" | Corrigido (34,3% para 34,8%) e reconferido no dashboard |
-| Defeitos de layout na apresentação | Corrigidos slide a slide e reconferidos nas imagens exportadas |
-| Faltavam LibreOffice e pptxgenjs | Usei python-pptx e o PowerPoint instalado para o PDF; nenhum pacote foi instalado sem autorização |
-| Metadados do PPTX com o autor padrão da biblioteca | Autor ajustado antes da publicação |
+| A apresentação em slides não tinha o formato esperado pela banca | Substituída por um relatório em formato de documento (Etapa 7); os slides ficaram como apoio |
+| Faltavam LibreOffice e pptxgenjs | Usei python-pptx, python-docx e o Office instalado para gerar os PDFs; nenhum pacote foi instalado sem autorização |
+| Metadados dos arquivos com o autor padrão da biblioteca ou o nome do usuário do Windows | Autor ajustado para o usuário do GitHub antes da publicação |
 
 ## 7. Resultados da análise (Q1 a Q11)
 
@@ -321,6 +322,7 @@ Datathon_Fase5\
     README.md  requirements.txt  .gitignore
     src\        pede_prep.py  analise.py  gerar_genie.py  gerar_apresentacao.py
                 gerar_figuras_documento.py  gerar_documento.py  montar_entrega.py
+                gerar_figuras_relatorio.py  gerar_relatorio.py
     sql\        03_gold.sql  04_comentarios.sql  05_dashboard_datasets_pagina4.sql
     genie\      instrucoes_gerais.md  perguntas_sugeridas.md  exemplos_sql.sql  benchmarks.sql
                 validacao_genie.md  resultados_validacao.md
@@ -328,14 +330,15 @@ Datathon_Fase5\
                 analise_resultados.md  DOCUMENTO_COMPLETO_PROJETO.md/.docx/.pdf  exportar_documento.ps1
                 analise\   (tabelas csv, gráficos png, relatorio_numerico.txt)
                 figuras_documento\   (figuras geradas para este documento)
-    apresentacao\  Passos_Magicos_Datathon_Fase5.pptx/.pdf  exportar.ps1
+    relatorio\     Relatorio_Gerencial_Passos_Magicos.docx/.pdf  figuras\   (item 6 do enunciado)
+    apresentacao\  Passos_Magicos_Datathon_Fase5.pptx/.pdf  exportar.ps1   (slides de apoio)
     evidencias\    prints do dashboard, da Genie e do catálogo
     tests\         test_gold_sqlite.py  sqlite_env.py
     data\          raw\ (base e documento oficiais)  derived\ (prata)   <- só no computador, não vai ao GitHub
   2_ENTREGA_APP_POS\           o que vai para o aplicativo da pós
     01_ENTREGA_LINKS.txt         arquivo TXT com todos os links (o que o enunciado pede)
     02_DOCUMENTO_COMPLETO_DO_PROJETO.docx/.pdf
-    03_APRESENTACAO_GERENCIAL\   pptx e pdf
+    03_RELATORIO_GERENCIAL\      docx e pdf (item 6)
     04_EVIDENCIAS\               prints
     05_VIDEO\                    colocar aqui o arquivo ou o link do vídeo
     CHECKLIST_ENTREGA.md
@@ -347,7 +350,8 @@ Repositório: https://github.com/Caike01/datathon-passos-magicos-fase5 (público
 
 | O quê | Caminho |
 |---|---|
-| Apresentação | `apresentacao/Passos_Magicos_Datathon_Fase5.pdf` e `.pptx` |
+| Relatório gerencial (item 6) | `relatorio/Relatorio_Gerencial_Passos_Magicos.pdf` e `.docx` |
+| Slides de apoio | `apresentacao/Passos_Magicos_Datathon_Fase5.pdf` e `.pptx` |
 | Validação da Genie | `genie/resultados_validacao.md` e `genie/validacao_genie.md` |
 | Resultados interpretados | `docs/analise_resultados.md` |
 | Decisões técnicas | `docs/decisoes_tecnicas.md` |
@@ -375,14 +379,14 @@ Workspace Free Edition (conta do grupo). Os links abaixo só abrem para quem tem
 2. Baixar `BASE DE DADOS PEDE - DATATHON.xlsx` e `PEDE_ Pontos importantes - 2025.pdf` de https://github.com/FIAP/Pos_Tech_DTAT/tree/main/Fase%205/Datathon para `data/raw/`.
 3. `python src/pede_prep.py` gera a prata e o relatório de qualidade.
 4. `python tests/test_gold_sqlite.py` valida a ouro (8 testes).
-5. `python src/analise.py` gera tabelas e gráficos; `python src/gerar_genie.py` confere benchmarks e exemplos; `python src/gerar_apresentacao.py` monta o PPTX.
+5. `python src/analise.py` gera tabelas e gráficos; `python src/gerar_genie.py` confere benchmarks e exemplos; `python src/gerar_figuras_relatorio.py` e `python src/gerar_relatorio.py` montam o relatório gerencial (o PDF sai do Word); `python src/gerar_apresentacao.py` monta os slides de apoio.
 6. No Databricks: carregar a prata como tabela, executar `sql/03_gold.sql` e `sql/04_comentarios.sql`, criar a Genie e o dashboard conforme `genie/` e `docs/dashboard.md`.
 
 ### Checklist de entrega
 
 - [ ] Gravar o vídeo (até 5 minutos, com pelo menos uma pessoa do grupo) e colocar o link ou arquivo em `05_VIDEO` e no TXT.
-- [ ] Informar o prazo e os nomes do grupo; incluir os nomes na capa da apresentação.
-- [ ] Conferir se quem avalia consegue abrir o dashboard e a Genie (a Free Edition não tem link público; as evidências em imagem e na apresentação cobrem esse caso).
+- [ ] Informar o prazo e os nomes do grupo; incluir os nomes na capa do relatório (`INTEGRANTES` em `src/gerar_relatorio.py`).
+- [ ] Conferir se quem avalia consegue abrir o dashboard e a Genie (a Free Edition não tem link público; as evidências em imagem e o relatório cobrem esse caso).
 - [ ] Enviar `01_ENTREGA_LINKS.txt` no aplicativo da pós.
 
 ## 12. Roteiro sugerido para o vídeo (até 5 minutos)
@@ -403,7 +407,7 @@ Workspace Free Edition (conta do grupo). Os links abaixo só abrem para quem tem
 - Associações não provam causa; os testes estatísticos não foram corrigidos para comparações múltiplas.
 - O modelo preditivo não foi adotado porque não superou o INDE sozinho e há poucos eventos (35, 51 e 71 por transição).
 - A validação da Genie usa 16 perguntas e um juiz automático; vale repetir com perguntas novas.
-- O acesso ao Databricks é restrito ao dono (Free Edition); a apresentação e as imagens são a evidência para quem não consegue abrir os links.
+- O acesso ao Databricks é restrito ao dono (Free Edition); o relatório e as imagens são a evidência para quem não consegue abrir os links.
 
 ## Anexo — Lista de siglas
 

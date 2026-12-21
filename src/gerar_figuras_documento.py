@@ -3,9 +3,10 @@
 fig_00_fluxo_solucao   diagrama do fluxo da solução, com o número de cada etapa
 fig_01_prata_perfil    perfil da camada prata: registros por ano e grupo, vínculo de 2025, resultado das verificações
 fig_02_testes_ouro     saída do teste da camada ouro (tests/test_gold_sqlite.py), renderizada como captura de terminal
-fig_07_slides          miniaturas dos 17 slides (precisa das imagens exportadas por apresentacao/exportar.ps1 -Imagens <pasta>)
+fig_07_slides          miniaturas dos 17 slides de apoio (precisa das imagens exportadas por apresentacao/exportar.ps1 -Imagens <pasta>)
+fig_07_relatorio       miniaturas das páginas do relatório gerencial (lê relatorio/Relatorio_Gerencial_Passos_Magicos.pdf; requer pymupdf)
 
-Uso: python src/gerar_figuras_documento.py [--slides <pasta com slide-01.png ...>]
+Uso: python src/gerar_figuras_documento.py [--slides <pasta com slide-01.png ...>] [--relatorio]
 A figura 01 lê data/derived/silver_aluno_ano.csv (local, não versionado); se o arquivo não existir, ela é pulada.
 """
 import argparse
@@ -176,13 +177,37 @@ def slides(pasta):
     folha.save(SAIDA / "fig_07_slides.png")
 
 
+def relatorio_paginas():
+    import pymupdf  # opcional: só necessário para esta figura
+
+    pdf = RAIZ / "relatorio" / "Relatorio_Gerencial_Passos_Magicos.pdf"
+    if not pdf.exists():
+        print("PDF do relatório não encontrado; figura 07 do relatório pulada")
+        return
+    doc = pymupdf.open(pdf)
+    ims = []
+    for pg in doc:
+        pm = pg.get_pixmap(dpi=50)
+        ims.append(Image.frombytes("RGB", (pm.width, pm.height), pm.samples))
+    w, h = ims[0].size
+    cols, gap = 7, 10
+    linhas = (len(ims) + cols - 1) // cols
+    folha = Image.new("RGB", (cols * w + (cols + 1) * gap, linhas * h + (linhas + 1) * gap), "#e9e8e4")
+    for k, im in enumerate(ims):
+        folha.paste(im, (gap + (k % cols) * (w + gap), gap + (k // cols) * (h + gap)))
+    folha.save(SAIDA / "fig_07_relatorio.png")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--slides", default="")
+    ap.add_argument("--relatorio", action="store_true")
     a = ap.parse_args()
     fluxo()
     prata()
     testes()
     if a.slides:
         slides(a.slides)
+    if a.relatorio:
+        relatorio_paginas()
     print("figuras em", SAIDA)
