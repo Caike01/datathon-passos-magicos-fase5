@@ -150,7 +150,7 @@ Tudo foi feito em 21/12/2026. A ordem importa: cada etapa só começou depois de
 ![Saída do teste da camada ouro: 8 verificações contra pandas, todas passando](figuras_documento/fig_02_testes_ouro.png)
 
 ### Etapa 3 — Levar para o Databricks
-- O grupo fez o login e o envio do CSV (o Claude não digita senha nem opera o seletor de arquivos).
+- O login no Databricks e o envio do CSV foram feitos pelo dono da conta.
 - Tabela `workspace.passos_magicos.silver_aluno_ano`; executados `03_gold.sql` e `04_comentarios.sql` (96 descrições de campo e descrições de tabela, geradas por `src/gerar_genie.py` a partir do dicionário).
 - Conferência: os KPIs por ano no Databricks batem com os do sqlite e do pandas.
 - **Resultado:** esquema com 8 tabelas/views (evidência em `evidencias/databricks_catalogo_tabelas_views.jpg`).
