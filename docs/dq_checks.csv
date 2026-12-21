@@ -1,0 +1,58 @@
+check_id,descricao,ano,observado,esperado,status
+DQ01,Linhas na aba,2022,860,-,INFO
+DQ02,RA único na aba,2022,860,860,OK
+DQ03,IAN diverge da regra do documento (defasagem),2022,0,0,OK
+DQ04,"INDE reportado diverge da fórmula (grupo regular, tol. 0,02)",2022,0 de 0,0,OK
+DQ05,Pedra diverge dos cortes 6/7/8 observados,2022,20,0,ATENÇÃO
+DQ06,Linhas com algum indicador > 10 (truncado na camada ouro),2022,0,0,OK
+DQ07,Placeholder 'INCLUIR' em INDE/Pedra (vira nulo),2022,0,0,OK
+DQ08,"Linhas sem nenhum indicador (IDA, IEG, IAA, IPS, IPV)",2022,0,0,OK
+DQ09,Fase diferente de Fase ideal + Defasagem (exceto Casa Mágica),2022,0,0,OK
+DQ10,"Defasagem extrema (<= -5), possível erro de cadastro",2022,1,0,ATENÇÃO
+DQ11,Zeros suspeitos (IAA / IEG / IDA),2022,39 / 1 / 6,0,INFO
+DQ01,Linhas na aba,2023,1014,-,INFO
+DQ02,RA único na aba,2023,1014,1014,OK
+DQ03,IAN diverge da regra do documento (defasagem),2023,0,0,OK
+DQ04,"INDE reportado diverge da fórmula (grupo regular, tol. 0,02)",2023,0 de 931,0,OK
+DQ05,Pedra diverge dos cortes 6/7/8 observados,2023,0,0,OK
+DQ06,Linhas com algum indicador > 10 (truncado na camada ouro),2023,26,0,ATENÇÃO
+DQ07,Placeholder 'INCLUIR' em INDE/Pedra (vira nulo),2023,0,0,OK
+DQ08,"Linhas sem nenhum indicador (IDA, IEG, IAA, IPS, IPV)",2023,63,0,ATENÇÃO
+DQ09,Fase diferente de Fase ideal + Defasagem (exceto Casa Mágica),2023,0,0,OK
+DQ10,"Defasagem extrema (<= -5), possível erro de cadastro",2023,0,0,OK
+DQ11,Zeros suspeitos (IAA / IEG / IDA),2023,190 / 0 / 1,0,INFO
+DQ01,Linhas na aba,2024,1156,-,INFO
+DQ02,RA único na aba,2024,1156,1156,OK
+DQ03,IAN diverge da regra do documento (defasagem),2024,0,0,OK
+DQ04,"INDE reportado diverge da fórmula (grupo regular, tol. 0,02)",2024,0 de 1029,0,OK
+DQ05,Pedra diverge dos cortes 6/7/8 observados,2024,0,0,OK
+DQ06,Linhas com algum indicador > 10 (truncado na camada ouro),2024,122,0,ATENÇÃO
+DQ07,Placeholder 'INCLUIR' em INDE/Pedra (vira nulo),2024,38,0,ATENÇÃO
+DQ08,"Linhas sem nenhum indicador (IDA, IEG, IAA, IPS, IPV)",2024,0,0,OK
+DQ09,Fase diferente de Fase ideal + Defasagem (exceto Casa Mágica),2024,2,0,ATENÇÃO
+DQ10,"Defasagem extrema (<= -5), possível erro de cadastro",2024,0,0,OK
+DQ11,Zeros suspeitos (IAA / IEG / IDA),2024,20 / 109 / 16,0,INFO
+DQ01,Linhas na aba,2025,1062,-,INFO
+DQ02,RA único na aba,2025,1062,1062,OK
+DQ03,IAN diverge da regra do documento (defasagem),2025,0,0,OK
+DQ04,"INDE reportado diverge da fórmula (grupo regular, tol. 0,02)",2025,0 de 1032,0,OK
+DQ05,Pedra diverge dos cortes 6/7/8 observados,2025,1,0,ATENÇÃO
+DQ06,Linhas com algum indicador > 10 (truncado na camada ouro),2025,0,0,OK
+DQ07,Placeholder 'INCLUIR' em INDE/Pedra (vira nulo),2025,0,0,OK
+DQ08,"Linhas sem nenhum indicador (IDA, IEG, IAA, IPS, IPV)",2025,0,0,OK
+DQ09,Fase diferente de Fase ideal + Defasagem (exceto Casa Mágica),2025,5,0,ATENÇÃO
+DQ10,"Defasagem extrema (<= -5), possível erro de cadastro",2025,1,0,ATENÇÃO
+DQ11,Zeros suspeitos (IAA / IEG / IDA),2025,10 / 0 / 1,0,INFO
+DQ12,Idade recuperada em 2023 coerente com ano de nascimento (±1),2023,1014,1014,OK
+DQ13,RA estável 2022->2023: INDE 22 da aba 2023 = INDE da aba 2022,2023,600 de 600,100%,OK
+DQ14,RA estável 2023->2024: INDE 23 da aba 2024 = INDE da aba 2023,2024,690 de 690,100%,OK
+DQ15,"RA estável 2022->2024: INDE 22 da aba 2024 = INDE da aba 2022 (tol. 0,001)",2024,472 de 472,100%,OK
+DQ16,Vínculo 2025 -> histórico: inde_2024,2025,747,-,INFO
+DQ16,Vínculo 2025 -> histórico: novo_sem_historico,2025,308,-,INFO
+DQ16,Vínculo 2025 -> histórico: ambiguo,2025,4,-,INFO
+DQ16,Vínculo 2025 -> histórico: inde_2023,2025,2,-,INFO
+DQ16,Vínculo 2025 -> histórico: novo_sem_match,2025,1,-,INFO
+DQ17,Vínculo 2025 com confiança 'media' (precisou de desempate),2025,3,-,INFO
+DQ18,Validação cruzada do vínculo 2025: INDE 2023 da aba 2025 = INDE do aluno ligado,2025,498 de 498,100%,OK
+DQ18,Validação cruzada do vínculo 2025: INDE 2022 da aba 2025 = INDE do aluno ligado,2025,329 de 329,100%,OK
+DQ19,aluno_id único por ano,todos,1,1,OK

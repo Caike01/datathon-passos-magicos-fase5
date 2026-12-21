@@ -1,0 +1,5 @@
+# Decisão D6: dados de menores não vão para o repositório público
+data/raw/
+data/derived/
+__pycache__/
+*.pyc

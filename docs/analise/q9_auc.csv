@@ -1,0 +1,3 @@
+modelo,auc_teste,ic95_inf,ic95_sup
+Regressão logística (7 indicadores),0.842,0.796,0.886
+Só o INDE do ano anterior,0.836,0.791,0.879
