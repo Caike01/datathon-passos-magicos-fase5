@@ -312,6 +312,44 @@ def fig_instituicao():
     save(fig, "f11_instituicao.png")
 
 
+def fig_arquitetura():
+    """Arquitetura da solução: camadas bronze, prata e ouro no Databricks e o consumo pelo dashboard, Genie e análise."""
+    from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+    fig, ax = plt.subplots(figsize=(7.4, 3.9))
+    ax.set_xlim(0, 14.8)
+    ax.set_ylim(0, 7.8)
+    ax.axis("off")
+    ax.add_patch(FancyBboxPatch((0.05, 0.35), 5.35, 6.95, boxstyle="round,pad=0.02,rounding_size=0.15", fc="#FAF7F2", ec=GRAY, lw=1, ls=(0, (4, 3))))
+    ax.text(0.25, 6.95, "Ambiente local (Python) e GitHub", fontsize=8.6, color=INK2, va="center")
+    ax.add_patch(FancyBboxPatch((5.75, 0.35), 9.0, 6.95, boxstyle="round,pad=0.02,rounding_size=0.15", fc="#F4F6F8", ec=GRAY, lw=1, ls=(0, (4, 3))))
+    ax.text(5.95, 6.95, "Databricks Free Edition (Unity Catalog: workspace.passos_magicos)", fontsize=8.6, color=INK2, va="center")
+
+    def caixa(x, y, w, h, titulo, sub, cor):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.12", fc="white", ec=cor, lw=1.6))
+        ax.text(x + w / 2, y + h * 0.66, titulo, ha="center", va="center", fontsize=9.2, fontweight="bold", color=INK)
+        ax.text(x + w / 2, y + h * 0.3, sub, ha="center", va="center", fontsize=7.6, color=INK2, linespacing=1.2)
+
+    def seta(x0, y0, x1, y1):
+        ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle="-|>", mutation_scale=11, lw=1.1, color=INK2))
+
+    caixa(0.3, 3.2, 2.3, 1.5, "Bronze", "base PEDE (xlsx)\n4 abas originais", "#8C6D46")
+    caixa(2.9, 3.2, 2.3, 1.5, "pede_prep.py", "tratamento, vínculo\ne qualidade", GRAY)
+    caixa(2.9, 0.9, 2.3, 1.5, "Análise Python", "11 perguntas,\ngráficos e testes", GRAY)
+    caixa(6.05, 3.2, 2.4, 1.5, "Prata", "silver_aluno_ano\n4.091 linhas", BLUE)
+    caixa(8.85, 3.2, 2.4, 1.5, "Ouro", "9 views SQL\n115 descrições", TEAL)
+    caixa(11.75, 5.2, 2.8, 1.3, "AI/BI Dashboard", "4 páginas, 3 filtros", RED)
+    caixa(11.75, 3.3, 2.8, 1.3, "Genie", "8 tabelas, 16 testes", RED)
+    caixa(11.75, 1.4, 2.8, 1.3, "SQL Editor", "validação e testes", RED)
+    seta(2.6, 3.95, 2.9, 3.95)
+    seta(5.2, 3.95, 6.05, 3.95)
+    seta(8.45, 3.95, 8.85, 3.95)
+    seta(11.25, 4.3, 11.75, 5.6)
+    seta(11.25, 3.95, 11.75, 3.95)
+    seta(11.25, 3.6, 11.75, 2.2)
+    seta(4.05, 3.2, 4.05, 2.4)
+    save(fig, "f00_arquitetura.png")
+
+
 def tira_faixa_amarela(origem, destino):
     """Remove a faixa amarela de aviso do console nas capturas de tela (linhas predominantemente amarelas)."""
     im = Image.open(origem).convert("RGB")
@@ -328,8 +366,10 @@ def tira_faixa_amarela(origem, destino):
 
 
 if __name__ == "__main__":
-    for f in (fig_defasagem, fig_ida, fig_ieg, fig_iaa, fig_ipp, fig_ipv, fig_inde, fig_risco, fig_pedras, fig_defasagem2025, fig_instituicao):
+    for f in (fig_arquitetura, fig_defasagem, fig_ida, fig_ieg, fig_iaa, fig_ipp, fig_ipv, fig_inde, fig_risco, fig_pedras, fig_defasagem2025, fig_instituicao):
         f()
     tira_faixa_amarela(EV / "dashboard_publicado.jpg", OUT / "t01_dashboard_publicado.png")
-    tira_faixa_amarela(EV / "genie_benchmark_run2_16de16_100pct.jpg", OUT / "t02_genie_benchmark_run2.png")
+    tira_faixa_amarela(EV / "genie_benchmark_run4_16de16_100pct.jpg", OUT / "t02_genie_benchmark_run4.png")
+    tira_faixa_amarela(EV / "databricks_validacao_prata_v2.jpg", OUT / "t03_validacao_prata_databricks.png")
+    tira_faixa_amarela(EV / "databricks_catalogo_tabelas_views.jpg", OUT / "t04_catalogo_databricks.png")
     print("figuras em", OUT)

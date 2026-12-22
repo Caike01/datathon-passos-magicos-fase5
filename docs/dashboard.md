@@ -21,13 +21,13 @@ Filtros globais: **Gênero**, **Ano**, **Tipo de Instituição**. O filtro de An
 A página 4 usa 5 datasets SQL (IAA × IDA, IPP × defasagem, variação do IPS, IPV e corte do ponto de virada, regra de risco), todos no nível aluno-ano do grupo regular, com `ano`, `genero` e `instituicao_tipo`, de modo que os três filtros globais se aplicam a todos. Foram criados pelo assistente do Databricks a partir das consultas que eu escrevi; as faixas usam os mesmos limiares de `src/analise.py`. Na página 1, a caixa de leitura ganhou o aviso de que a defasagem severa de 2025 não é comparável com a dos anos anteriores.
 
 ## Conferência manual (21/12/2026)
-- Contadores sem filtro: INDE 7,30; IDA 6,27; defasagem severa 3,1%; alunos distintos ~1,9 mil. Batem com a média ponderada das views (3.872 alunos regulares; 119 em defasagem severa; 1.974 alunos distintos).
+- Contadores sem filtro: INDE 7,30; IDA 6,27; defasagem severa 3,1%; alunos distintos ~1,96 mil. Batem com a média ponderada das views (3.871 alunos regulares; 119 em defasagem severa; 1.964 alunos distintos, após a revisão v2 da prata).
 - Com **Ano = 2025**: INDE 7,37, IDA 5,9 e defasagem severa 7,2%, iguais a `gold_kpis_ano`.
 - Tooltip das pedras em 2023: Ágata 246, Ametista 381, Quartzo 72, Topázio 232, total 931, igual à base.
-- Variação média 2024: IDA −0,45 e IEG −0,78; 2025: IDA −0,58 e IEG +0,20, iguais ao `gold_variacao_anual`.
+- Variação média 2024: IDA −0,45 e IEG −0,78; 2025: IDA −0,59 e IEG +0,20, iguais ao `gold_variacao_anual`.
 
 ## Conferência da página 4 (21/12/2026)
-Rodei a lógica SQL dos 5 datasets, agregada, no SQL Editor e comparei com `src/analise.py`: a regra de risco bate exatamente no teste (t = 2024: Alta 85 alunos com desfecho, 26 eventos, 30,6%; Média 73, 21, 28,8%; Baixa 519, 24, 4,6%) e nas transições de treino (522 e 622 alunos, 35 e 51 eventos); IAA superestima 55,1 / 45,9 / 52,3 / 61,4%; IPS 643 / 698 / 619 pares (ΔIDA −0,31 / −0,31 / −0,39); IPP médio por faixa; IPV acima de 8,35: 13,1 / 34,8 / 15,6 / 27,2%. A tabela de perfil do IPV no dashboard (2.978 e 881 alunos; IDA 5,86 e 7,66) é igual à do Python.
+Rodei a lógica SQL dos 5 datasets, agregada, no SQL Editor e comparei com `src/analise.py`: a regra de risco bate exatamente no teste (t = 2024: Alta 85 alunos com desfecho, 26 eventos, 30,6%; Média 73, 21, 28,8%; Baixa 523, 24, 4,6%; valores da revisão v2) e nas transições de treino (522 e 622 alunos, 35 e 51 eventos); IAA superestima 55,1 / 45,9 / 52,3 / 61,5%; IPS 644 / 699 / 621 pares (ΔIDA −0,31 / −0,31 / −0,39); IPP médio por faixa; IPV acima de 8,35: 13,1 / 34,8 / 15,6 / 27,2%. A tabela de perfil do IPV no dashboard (2.978 e 881 alunos; IDA 5,86 e 7,66) é igual à do Python.
 A conferência achou uma diferença **do meu script**, já corrigida: o Python contava alunos sem IPV como "abaixo do corte" (34,3% em 2023 em vez de 34,8%).
 Detalhes de leitura: as taxas por faixa de prioridade em 2023 têm poucos alunos (Alta: 26 com desfecho, 46%) e 2025 não tem desfecho (não há 2026); o gráfico de alunos por faixa mostra o dimensionamento em cada ano.
 
@@ -41,7 +41,7 @@ Detalhes de leitura: as taxas por faixa de prioridade em 2023 têm poucos alunos
 | Título salvo com sufixo de data | Renomeado manualmente |
 
 ## Limitações
-- **Cobertura:** Q1 a Q7, Q9 e Q10 têm widgets. A decomposição do INDE (Q8) e os insights (Q11) ficam no relatório gerencial, não no dashboard.
+- **Cobertura:** Q1 a Q7, Q9 e Q10 têm widgets. A decomposição do INDE (Q8) e os insights (Q11) ficam no documento de entrega, não no dashboard.
 - Os gráficos da página 4 usam a paleta padrão do Databricks, sem as cores da minha análise; por exemplo, "Superestima" aparece em verde, o que pode sugerir algo positivo.
 - O gráfico de pedras conta todos os alunos com pedra (todos os grupos); os de defasagem e as médias usam só o grupo regular. As caixas de leitura explicam isso.
 - Comparações de fase entre 2024 e 2025 usam a equivalência do documento PEDE e exigem cautela (nota na página 2).

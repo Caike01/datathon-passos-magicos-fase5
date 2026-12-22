@@ -45,7 +45,7 @@ Resultado esperado:
 | 2022 | 860 |
 | 2023 | 1014 |
 | 2024 | 1156 |
-| 2025 | 1062 |
+| 2025 | 1061 |
 
 | Campo | Preencher |
 |---|---|
@@ -74,7 +74,7 @@ Resultado esperado:
 | 2022 | 3.26 |
 | 2023 | 1.47 |
 | 2024 | 0.29 |
-| 2025 | 7.17 |
+| 2025 | 7.18 |
 
 | Campo | Preencher |
 |---|---|
@@ -134,7 +134,7 @@ Resultado esperado:
 | Quartzo | 125 |
 | Ágata | 243 |
 | Ametista | 354 |
-| Topázio | 340 |
+| Topázio | 339 |
 
 | Campo | Preencher |
 |---|---|
@@ -165,7 +165,7 @@ Resultado esperado:
 
 | faixa_defasagem | n_alunos | ieg_medio | ida_medio |
 |---|---|---|---|
-| Em fase | 415 | 8.95 | 6.54 |
+| Em fase | 414 | 8.95 | 6.53 |
 | Moderada | 543 | 8.4 | 5.67 |
 | Severa | 74 | 7.96 | 4.62 |
 
@@ -195,7 +195,7 @@ Resultado esperado:
 
 | n_alunos_subiram |
 |---|
-| 116 |
+| 117 |
 
 | Campo | Preencher |
 |---|---|

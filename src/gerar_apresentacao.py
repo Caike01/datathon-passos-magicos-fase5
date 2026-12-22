@@ -274,7 +274,7 @@ s.notes_slide.notes_text_frame.text = ("Abertura. A apresentação responde às 
 s = new_slide("Resumo", "Principais conclusões", SRC, notes=(
     "Resumo executivo. Se houver só um minuto: o IDA caiu em 2024 e 2025 nos mesmos alunos; o engajamento é o sinal mais forte; a defasagem de 2025 não é comparável com a dos anos anteriores "
     "porque a numeração das fases mudou; uma regra simples de quatro sinais já prioriza 260 alunos; e não há como atribuir ao programa mudanças nos alunos com os dados atuais."))
-msgs = [("O desempenho acadêmico (IDA) caiu em 2024 e 2025", "Queda de 0,45 e 0,58 ponto nos mesmos alunos: duas quedas seguidas, ambas estatisticamente significativas."),
+msgs = [("O desempenho acadêmico (IDA) caiu em 2024 e 2025", "Queda de 0,45 e 0,59 ponto nos mesmos alunos: duas quedas seguidas, ambas estatisticamente significativas."),
         ("O engajamento (IEG) é o indicador mais associado a bons resultados", "No quarto mais engajado, 58% dos alunos estão em Topázio e nenhum em Quartzo."),
         ("A defasagem de 2025 não é comparável com a dos anos anteriores", "A numeração das fases mudou; a defasagem severa foi de 0,3% para 7,2% sem evidência de piora real."),
         ("Uma regra simples identifica quem precisa de acompanhamento", "157 alunos em prioridade alta e 103 em média em 2025; cerca de 30% deles passam a Quartzo."),
@@ -288,16 +288,16 @@ for i, (h, d) in enumerate(msgs):
 
 # ============================================================================================= 3. base e preparação
 s = new_slide("Contexto", "Base de dados e preparação", "Fonte: base PEDE 2022 a 2025; camadas prata e ouro no Databricks. Elaboração própria", notes=(
-    "A base tem 4.092 registros aluno-ano, 1.974 alunos distintos; 3.872 registros são do grupo regular, que é o usado nas médias e comparações. "
+    "A base tem 4.091 registros aluno-ano, 1.964 alunos distintos; 3.871 registros são do grupo regular, que é o usado nas médias e comparações. "
     "O RA foi renumerado em 2025, então o vínculo com os anos anteriores foi refeito pelo INDE histórico e validado cruzadamente em 100% dos casos checados. "
     "Casa Mágica, Universitário e Formado ficam fora das médias por fase porque têm metodologia própria ou não têm indicadores."))
-for i, (n, l) in enumerate([("4.092", "registros aluno-ano"), ("1.974", "alunos distintos"), ("4", "anos (2022 a 2025)"), ("3.872", "registros do grupo regular")]):
+for i, (n, l) in enumerate([("4.091", "registros aluno-ano"), ("1.964", "alunos distintos"), ("4", "anos (2022 a 2025)"), ("3.871", "registros do grupo regular")]):
     figure(s, MARGIN + i * 3.03, 1.95, 2.8, n, l, label_h=0.4)
 tb(s, MARGIN, 3.45, 8, 0.3, [runs("Fluxo dos dados", 14, True, INK)])
 steps = [("Base PEDE", "Quatro abas do Excel, uma por ano, e o documento oficial de indicadores."),
-         ("Databricks", "Camada prata (uma linha por aluno e ano) e camada ouro (7 views), com 96 campos descritos."),
+         ("Databricks", "Camada prata (uma linha por aluno e ano) e camada ouro (9 views), com 115 campos descritos."),
          ("Dashboard", "Quatro páginas e três filtros: gênero, ano e tipo de instituição."),
-         ("Genie", "Consultas em linguagem natural sobre 6 views, validadas em 16 perguntas."),
+         ("Genie", "Consultas em linguagem natural sobre 8 views, validadas em 16 perguntas."),
          ("Decisão", "Regra de prioridade e recomendações para a gestão.")]
 for i, (a, b) in enumerate(steps):
     x = MARGIN + i * 2.42
@@ -332,7 +332,7 @@ tb(s, MARGIN, 5.98, 7.3, 0.5, [runs("A alta de 2023 na média (+0,57) é efeito 
 tb(s, 8.5, 1.9, 4.1, 0.3, [runs("Variação do IDA dos mesmos alunos", 13, True, INK)])
 for i, (n, l, c) in enumerate([("+0,12", "2023: sem diferença estatística (47% melhoraram)", BLUE),
                                ("−0,45", "2024: queda significativa (42% melhoraram)", RED),
-                               ("−0,58", "2025: nova queda significativa (33% melhoraram)", RED)]):
+                               ("−0,59", "2025: nova queda significativa (33% melhoraram)", RED)]):
     figure(s, 8.5, 2.3 + i * 1.4, 4.1, n, l, c, label_h=0.5)
 
 # ============================================================================================= 5. IEG
@@ -348,7 +348,7 @@ cd.add_series("Quartzo", [round(v, 1) for v in q3.pct_quartzo])
 gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(MARGIN), Inches(2.55), Inches(7.4), Inches(4.0), cd)
 style_chart(gf.chart, legend=True, fmt='0"%"', pos=XL_LABEL_POSITION.OUTSIDE_END, gap=60, overlap=-5)
 color_series(gf.chart, [BLUE, RED])
-figure(s, 8.6, 1.95, 4.0, "65%", "estão em Topázio entre quem tem IDA ≥ 7 e IEG ≥ 8,5 (1.224 alunos)", BLUE, label_h=0.6)
+figure(s, 8.6, 1.95, 4.0, "65%", "estão em Topázio entre quem tem IDA ≥ 7 e IEG ≥ 8,5 (1.223 alunos)", BLUE, label_h=0.6)
 figure(s, 8.6, 3.5, 4.0, "31%", "estão em Quartzo entre quem tem IDA e IEG baixos (1.306 alunos)", RED, label_h=0.6)
 tb(s, 8.6, 5.15, 4.0, 1.3, [runs("A correlação do IEG com o IDA é de 0,45 a 0,60 por ano. Um indicador alto isolado não basta para chegar ao Topázio.", 13, color=INK2)])
 
@@ -421,7 +421,7 @@ for i, (a, b, num, lab, col, bl) in enumerate(cols):
 
 # ============================================================================================= 9. defasagem 2025
 s = new_slide("Resultados da análise", "Defasagem em 2025: a mudança nas fases limita a comparação histórica", SRC + " (perguntas 1 e 11), mesmos alunos em anos consecutivos", notes=(
-    "Para os mesmos alunos, a fase efetiva avançou 0,68 e 0,73 nas duas primeiras transições e 2,22 em 2025; a fase ideal para a idade avançou 0,55, 0,50 e 2,78. "
+    "Para os mesmos alunos, a fase efetiva avançou 0,68 e 0,73 nas duas primeiras transições e 2,21 em 2025; a fase ideal para a idade avançou 0,55, 0,50 e 2,78. "
     "A defasagem média passou de +0,13 e +0,24 para -0,55, e 50,5% dos alunos pioram contra cerca de 18% antes. Dos 66 alunos que chegaram à defasagem severa em 2025 com vínculo, 65 vinham da moderada. "
     "É uma inferência dos dados, não uma confirmação da instituição: a reestruturação de fases de 2025 explica boa parte do salto. Recomendação: recalcular a defasagem histórica com uma tabela única antes de comparar anos."))
 chart_title(s, MARGIN, 1.9, 7.4, "Variação média, em fases, dos mesmos alunos")
@@ -470,9 +470,9 @@ tb(s, 7.5, 4.05, 5.1, 2.5, bullet_paras(["Não há grupo de controle.", "Não h�
 s = new_slide("Resultados da análise", "Regra de prioridade para acompanhar quem pode passar a Quartzo", SRC + " (pergunta 9). Teste: alunos de 2024 acompanhados até 2025", notes=(
     "Definição do alvo: aluno que não estava em Quartzo e passa a Quartzo, ou seja INDE até 6, no ano seguinte. A regra conta quatro sinais no ano anterior: INDE até 7, IEG abaixo de 7,5, IDA abaixo de 5,5 e IPV abaixo de 7. "
     "No teste fora da amostra, 2024 para 2025, as faixas Alta e Média, 23% dos alunos, capturam 66% dos que caem, com taxa de 29% a 31% contra 4,6% na Baixa. "
-    "Aplicada a 2025, a regra marca 157 alunos em prioridade Alta e 103 em Média. Um modelo de regressão logística com 7 indicadores teve AUC de 0,842 contra 0,836 usando só o INDE: não compensa. "
+    "Aplicada a 2025, a regra marca 157 alunos em prioridade Alta e 103 em Média. Um modelo de regressão logística com 7 indicadores teve AUC de 0,843 contra 0,837 usando só o INDE: não compensa. "
     "A regra prioriza acompanhamento, não é diagnóstico; os limiares foram definidos nos dados de treino e o teste tem uma única transição."))
-chart_title(s, MARGIN, 1.9, 6.5, "Alunos que passam a Quartzo no ano seguinte, por faixa (%)", "Média geral: 10,5%. n = alunos de cada faixa")
+chart_title(s, MARGIN, 1.9, 6.5, "Alunos que passam a Quartzo no ano seguinte, por faixa (%)", "Média geral: 10,4%. n = alunos de cada faixa")
 cd = CategoryChartData()
 cd.categories = [f"{f} (n={int(q9t.loc[f, 'n'])})" for f in q9t.index]
 cd.add_series("% que passa a Quartzo", list(q9t.taxa_evento_pct))
@@ -487,7 +487,7 @@ tb(s, 7.6, 2.3, 5.0, 1.3, bullet_paras(["INDE até 7", "IEG abaixo de 7,5", "IDA
 tb(s, 7.6, 3.55, 5.0, 0.5, [runs("Prioridade alta: 3 ou 4 sinais. Média: 2. Baixa: 0 ou 1.", 13, color=INK2)])
 figure(s, 7.6, 4.2, 2.4, "157 + 103", "alunos em prioridade alta e média em 2025", BLUE, 24, 12.5, 0.8)
 figure(s, 10.2, 4.2, 2.4, "66%", "dos que passam a Quartzo estão nessas faixas (23% dos alunos)", RED, 24, 12.5, 0.8)
-tb(s, 7.6, 5.75, 5.0, 0.8, [runs("Um modelo com 7 indicadores teve AUC de 0,842, contra 0,836 usando só o INDE. Não compensa.", 13, color=INK2)])
+tb(s, 7.6, 5.75, 5.0, 0.8, [runs("Um modelo com 7 indicadores teve AUC de 0,843, contra 0,837 usando só o INDE. Não compensa.", 13, color=INK2)])
 
 # ============================================================================================= 12. recomendações
 s = new_slide("Recomendações", "Ações priorizadas por impacto, viabilidade e evidência", "Fonte: elaboração própria a partir da análise das 11 perguntas do Datathon", notes=(
@@ -510,7 +510,7 @@ s = new_slide("Dashboard e Genie", "Do dashboard à Genie: exemplo de investiga�
     "Passo 3: a hipótese, apoiada na análise por aluno, é que a nova numeração das fases explica boa parte do salto; a recomendação é recalcular com tabela única antes de agir."))
 steps = [("1. No dashboard", "7,2%", BLUE, "A defasagem severa do grupo regular passa de 0,3% (2024) para 7,2% (2025). Em quais fases ela se concentra?"),
          ("2. Na Genie", "fase 5", BLUE, "Pergunta: \"Quantos alunos estão com defasagem severa em cada fase em 2025?\" A fase 5 concentra 20 dos 74 casos; as fases 8 a 10 não têm nenhum. Resposta validada contra SQL de referência."),
-         ("3. Hipótese e ação", "+2,78", RED, "A fase ideal dos mesmos alunos avançou +2,78 e a fase efetiva +2,22: a nova numeração explica boa parte do salto. Recalcular com uma tabela única antes de agir.")]
+         ("3. Hipótese e ação", "+2,78", RED, "A fase ideal dos mesmos alunos avançou +2,78 e a fase efetiva +2,21: a nova numeração explica boa parte do salto. Recalcular com uma tabela única antes de agir.")]
 for i, (h, n, col, d) in enumerate(steps):
     x = MARGIN + i * 4.05
     if i:
@@ -564,7 +564,7 @@ tb(s, 7.1, 1.95, 5.5, 0.4, [runs("Onde ler com cautela", 17, True, TITLE)])
 hline(s, 7.1, 2.4, 5.5, TITLE, 1.25)
 tb(s, 7.1, 2.55, 5.5, 4.0, bullet_paras(["IPV, IPP, IPS e IAA são avaliações subjetivas, com calibração instável entre anos.",
                                          "O IEG de 2024 tem 726 valores distintos, contra 54 a 75 nos outros anos.",
-                                         "O RA foi renumerado em 2025: 747 alunos foram vinculados pelo INDE histórico.",
+                                         "O RA foi renumerado em 2025: 758 alunos foram vinculados ao histórico (INDE, gênero e nascimento).",
                                          "Há 190 zeros de IAA em 2023 e o campo \"Ano ingresso\" é inconsistente entre abas.",
                                          "Os p-valores não têm correção para testes múltiplos."], 14, after=10))
 

@@ -4,7 +4,7 @@ fig_00_fluxo_solucao   diagrama do fluxo da solução, com o número de cada eta
 fig_01_prata_perfil    perfil da camada prata: registros por ano e grupo, vínculo de 2025, resultado das verificações
 fig_02_testes_ouro     saída do teste da camada ouro (tests/test_gold_sqlite.py), renderizada como captura de terminal
 fig_07_slides          miniaturas dos 17 slides de apoio (precisa das imagens exportadas por apresentacao/exportar.ps1 -Imagens <pasta>)
-fig_07_relatorio       miniaturas das páginas do relatório gerencial (lê relatorio/Relatorio_Gerencial_Passos_Magicos.pdf; requer pymupdf)
+fig_07_relatorio       miniaturas das páginas do documento de entrega (lê relatorio/Datathon_Fase5_Passos_Magicos.pdf; requer pymupdf)
 
 Uso: python src/gerar_figuras_documento.py [--slides <pasta com slide-01.png ...>] [--relatorio]
 A figura 01 lê data/derived/silver_aluno_ano.csv (local, não versionado); se o arquivo não existir, ela é pulada.
@@ -51,12 +51,12 @@ def fluxo():
     w, h = 2.3, 1.15
     caixa(0.2, 2.3, w, h, "Base PEDE", "xlsx 2022 a 2025 e\ndocumento PEDE (pdf)", AZUL, 0)
     caixa(3.1, 2.3, w, h, "Preparação", "src/pede_prep.py\nlimpeza, vínculo, sinalizadores", AZUL, 1)
-    caixa(6.0, 2.3, w, h, "Camada prata", "silver_aluno_ano\n4.092 linhas, 1.974 alunos", AZUL, 1)
-    caixa(8.9, 2.3, w, h, "Camada ouro (SQL)", "7 views no Databricks\n+ 96 descrições + testes", AQUA, "2-3")
+    caixa(6.0, 2.3, w, h, "Camada prata", "silver_aluno_ano\n4.091 linhas, 1.964 alunos", AZUL, 1)
+    caixa(8.9, 2.3, w, h, "Camada ouro (SQL)", "9 views no Databricks\n+ 115 descrições + testes", AQUA, "2-3")
     caixa(11.7, 3.95, 2.1, h, "Dashboard AI/BI", "4 páginas, 3 filtros", LARANJA, "5-6")
     caixa(11.7, 0.4, 2.1, h, "Genie", "16 benchmarks, 16 de 16", LARANJA, 4)
     caixa(6.0, 0.4, w, h, "Análise Python", "Q1 a Q11: tabelas e gráficos", VIOLETA, 6)
-    caixa(9.1, 0.4, 1.9, h, "Apresentação", "17 slides", VIOLETA, 7)
+    caixa(9.1, 0.4, 1.9, h, "Documento", "de entrega (Fase 3)\ne slides de apoio", VIOLETA, 10)
 
     # faixa do GitHub e da entrega, com todo o material
     ax.add_patch(FancyBboxPatch((0.2, 5.3), 13.6, 0.8, boxstyle="round,pad=0.02,rounding_size=0.12", fc="#f4f3ef", ec=TEXTO2, lw=1.8, ls="--"))
@@ -180,7 +180,7 @@ def slides(pasta):
 def relatorio_paginas():
     import pymupdf  # opcional: só necessário para esta figura
 
-    pdf = RAIZ / "relatorio" / "Relatorio_Gerencial_Passos_Magicos.pdf"
+    pdf = RAIZ / "relatorio" / "Datathon_Fase5_Passos_Magicos.pdf"
     if not pdf.exists():
         print("PDF do relatório não encontrado; figura 07 do relatório pulada")
         return

@@ -2,14 +2,19 @@
 
 Uso:  python src/pede_prep.py
 Entrada: data/raw/BASE DE DADOS PEDE - DATATHON.xlsx
-Saídas (data/derived/): silver_aluno_ano.csv (1 linha por aluno-ano), dq_checks.csv
+Saídas (data/derived/): silver_aluno_ano.csv (1 linha por aluno-ano), de_para_ra_2025.csv, dq_checks.csv
 
 Decisões validadas (ver docs/decisoes_tecnicas.md):
-  D2 chave do aluno: RA em 2022-2024; 2025 ligado por INDE histórico (RA foi renumerado em 2025)
+  D2 chave do aluno: RA em 2022-2024; 2025 ligado ao histórico (RA foi renumerado em 2025) por INDE histórico
+     com tolerância, gênero e data de nascimento (aceitando dia e mês trocados); sem INDE histórico, por data de
+     nascimento completa + gênero + ano de ingresso, só com candidato único (revisão v2, com as melhorias do grupo)
   D3 pedra: cortes observados no dado (<=6 Quartzo, <=7 Ágata, <=8 Ametista, >8 Topázio)
   D4 'INCLUIR' vira nulo; valores >10 e zeros são preservados e sinalizados (truncamento só na camada ouro)
   D5 Casa Mágica / Universitário / Formado ficam em `grupo_fase` para serem excluídos das comparações
-  D6 colunas pessoais (nome, data de nascimento, escola, avaliadores) não vão para a camada prata
+  D6 colunas pessoais (nome, data de nascimento, escola, avaliadores) não vão para a camada prata;
+     a data de nascimento é usada apenas em memória, para o vínculo de 2025
+  D8 registros duplicados no mesmo ano (todos os campos iguais, exceto RA, fase, turma e nome, com avaliações
+     preenchidas) são removidos; duplicatas sem nenhuma avaliação ficam apenas sinalizadas
 """
 import re
 import warnings
@@ -90,6 +95,46 @@ def inst_tipo(v):
     return "Não informado"
 
 
+INST_DETALHE = {
+    "escola pública": "Pública", "pública": "Pública",
+    "rede decisão": "Privada - Rede Decisão (parceira)",
+    "escola jp ii": "Privada - Escola JP II (inferido pelo nome)",
+    "privada": "Privada",
+    "privada *parcerias com bolsa 100%": "Privada - Bolsa 100%",
+    "privada - pagamento por *empresa parceira": "Privada - Empresa parceira",
+    "privada - programa de apadrinhamento": "Privada - Apadrinhamento",
+    "concluiu o 3º em": "Concluiu o 3º EM",
+    "bolsista universitário *formado (a)": "Bolsista universitário / Formado",
+    "nenhuma das opções acima": "Nenhuma das opções",
+}
+
+
+def inst_detalhe(v):
+    """Categoria detalhada da instituição de ensino (mapeamento do grupo, completado para todos os valores brutos)."""
+    if pd.isna(v):
+        return "Não informado"
+    return INST_DETALHE.get(str(v).strip().lower(), "Não informado")
+
+
+def parse_nasc(v):
+    """Data de nascimento completa. Em 2023 parte vem como texto m/d/Y e parte como data do Excel."""
+    if isinstance(v, str):
+        return pd.to_datetime(v.strip(), format="%m/%d/%Y", errors="coerce")
+    return pd.to_datetime(v, errors="coerce")
+
+
+def mesma_data(a, b):
+    """Datas iguais ou com dia e mês trocados (erro comum de conversão do Excel)."""
+    if pd.isna(a) or pd.isna(b):
+        return False
+    if a == b:
+        return True
+    try:
+        return a.day <= 12 and b == pd.Timestamp(year=a.year, month=a.day, day=a.month)
+    except ValueError:
+        return False
+
+
 def idade_2023(v):
     """Em 2023 a idade veio como data do Excel (1900-01-N); N é a idade."""
     if isinstance(v, (int, float)) and not pd.isna(v):
@@ -134,11 +179,18 @@ def load_year(ano, df):
     if ano == 2022:
         o["idade"] = num(g("idade"))
         o["ano_nasc"] = num(g("ano_nasc"))
+        o["nasc"] = pd.NaT  # 2022 só tem o ano de nascimento
     else:
         o["idade"] = g("idade").map(idade_2023) if ano == 2023 else num(g("idade"))
         o["ano_nasc"] = pd.to_datetime(g("data_nasc"), errors="coerce").dt.year
+        o["nasc"] = g("data_nasc").map(parse_nasc)  # uso interno (vínculo); não vai para a prata
     o["ano_ingresso"] = num(g("ano_ingresso"))
     o["instituicao_tipo"] = g("inst").map(inst_tipo)
+    o["instituicao_detalhe"] = g("inst").map(inst_detalhe)
+    # campos que só existem em 2022 (ponto de virada e indicação explícitos, recomendação da psicologia)
+    o["atingiu_pv"] = df["Atingiu PV"].where(df["Atingiu PV"].notna()) if ano == 2022 else np.nan
+    o["indicado"] = df["Indicado"].where(df["Indicado"].notna()) if ano == 2022 else np.nan
+    o["rec_psicologia"] = df["Rec Psicologia"].where(df["Rec Psicologia"].notna()) if ano == 2022 else np.nan
     for k in IND + ["mat", "por", "ing"]:
         o[k] = num(g(k))
     inde_raw = g("inde")
@@ -166,8 +218,22 @@ def load_year(ano, df):
     return o
 
 
+TOL_INDE = 1e-3  # o INDE histórico vem com 3 a 9 casas, conforme a aba; igualdade exata após arredondar falha na fronteira
+
+
 def link_ids(parts, raws):
-    """Atribui aluno_id. 2022-2024: RA (validado por INDE histórico). 2025: ligação por INDE histórico."""
+    """Atribui aluno_id.
+
+    2022-2024: o RA é estável (validado pelo INDE histórico): aluno_id = 'A' + número do RA.
+    2025: o RA foi renumerado. Cada aluno de 2025 é ligado a um aluno anterior por:
+      1) INDE histórico (INDE 22/23/24 informados na aba 2025) igual ao INDE do ano, com tolerância de 0,001,
+         mesmo gênero e nenhum INDE conflitante; empates são desfeitos pela data de nascimento (aceitando dia e
+         mês trocados) e depois pelo ano de ingresso;
+      2) sem INDE histórico e com ingresso antes de 2025: data de nascimento completa (ou com dia e mês trocados),
+         gênero e ano de ingresso iguais, apenas se houver um único candidato;
+      3) um aluno anterior não pode ser ligado a dois alunos de 2025 (os dois ficam como 'ambiguo').
+    Quem não é ligado recebe aluno_id novo ('N25-' + número do RA de 2025).
+    """
     seen = set()
     for ano in (2022, 2023, 2024):
         p = parts[ano]
@@ -177,59 +243,93 @@ def link_ids(parts, raws):
         p["vinculo_conf"] = np.where(p.aluno_id.isin(seen), "alta", "n/a")
         seen |= set(p.aluno_id)
 
+    # perfil do aluno anterior (2022-2024)
+    leg = pd.concat([parts[a][["aluno_id", "ano", "genero", "nasc", "ano_nasc", "ano_ingresso", "inde"]] for a in (2022, 2023, 2024)])
+    perfil = {}
+    for aid, g in leg.sort_values("ano").groupby("aluno_id"):
+        perfil[aid] = dict(genero=g.genero.dropna().iloc[-1] if g.genero.notna().any() else None,
+                           nascs=[d for d in g.nasc.dropna().unique()],
+                           ingressos=set(g.ano_ingresso.dropna().astype(int)),
+                           inde={int(a): v for a, v in zip(g.ano, g.inde) if pd.notna(v)})
+
     p25, r25 = parts[2025], raws[2025]
     hist = pd.DataFrame({f"inde{y}": num(r25[col]) for y, col in HIST_INDE[2025].items()}, index=r25.index)
-    for y, col in HIST_PEDRA[2025].items():
-        hist[f"pedra{y}"] = r25[col].map(norm_pedra) if col in r25.columns else np.nan
-    prev = {}
-    for ano in (2022, 2023, 2024):
-        p = parts[ano]
-        prev[ano] = pd.DataFrame({"aluno_id": p.aluno_id, "inde": p.inde, "genero": p.genero,
-                                  "ing": p.ano_ingresso, "pedra": p.pedra})
-    assigned = pd.Series([None] * len(p25), index=p25.index, dtype=object)
-    tipo = pd.Series(np.where(hist.notna().any(axis=1), "novo_sem_match", "novo_sem_historico"), index=p25.index, dtype=object)
-    conf = pd.Series("n/a", index=p25.index, dtype=object)
-    used = set()
-    for y in (24, 23, 22):
-        ano = 2000 + y
-        todo = p25.index[assigned.isna() & hist[f"inde{y}"].notna()]
-        if len(todo) == 0:
-            continue
-        left = pd.DataFrame({"i": todo, "k": hist.loc[todo, f"inde{y}"].round(5).values,
-                             "genero": p25.loc[todo, "genero"].values, "ing": p25.loc[todo, "ano_ingresso"].values,
-                             "pedra": hist.loc[todo, f"pedra{y}"].values})
-        pool = prev[ano]
-        pool = pool[pool.inde.notna() & ~pool.aluno_id.isin(used)]
-        right = pd.DataFrame({"aluno_id": pool.aluno_id.values, "k": pool.inde.round(5).values,
-                              "genero_p": pool.genero.values, "ing_p": pool.ing.values, "pedra_p": pool.pedra.values})
-        m = left.merge(right, on="k")
-        m = m[m.genero == m.genero_p]
-        escolhido = {}
-        for i, grp in m.groupby("i"):
-            cand, cf = grp, "alta"
+    escolha, metodo, conf = {}, {}, {}
+    for i in p25.index:
+        gen, nasc, ing = p25.at[i, "genero"], p25.at[i, "nasc"], p25.at[i, "ano_ingresso"]
+        h = {2000 + y: hist.at[i, f"inde{y}"] for y in (22, 23, 24) if pd.notna(hist.at[i, f"inde{y}"])}
+        if h:  # rota 1: INDE histórico
+            cand = []
+            for aid, pf in perfil.items():
+                if pf["genero"] != gen:
+                    continue
+                comuns = [a for a in h if a in pf["inde"]]
+                if not comuns:
+                    continue
+                if all(abs(h[a] - pf["inde"][a]) < TOL_INDE for a in comuns):
+                    cand.append(aid)
             if len(cand) > 1:
-                cf = "media"
-                c2 = cand[cand.ing == cand.ing_p]
-                cand = c2 if len(c2) >= 1 else cand
-                if len(cand) > 1:
-                    c3 = cand[cand.pedra == cand.pedra_p]
-                    cand = c3 if len(c3) >= 1 else cand
+                c2 = [a for a in cand if any(mesma_data(nasc, d) for d in perfil[a]["nascs"])]
+                cand = c2 if c2 else cand
+            if len(cand) > 1 and pd.notna(ing):
+                c3 = [a for a in cand if int(ing) in perfil[a]["ingressos"]]
+                cand = c3 if c3 else cand
             if len(cand) == 1:
-                escolhido[i] = (cand.aluno_id.iloc[0], cf)
+                a = cand[0]
+                nas = perfil[a]["nascs"]
+                escolha[i] = a
+                if any(mesma_data(nasc, d) for d in nas):
+                    metodo[i], conf[i] = "inde_nascimento", "alta"
+                elif not nas:
+                    metodo[i], conf[i] = "inde", "alta"  # ano anterior sem data completa (só 2022)
+                else:
+                    metodo[i], conf[i] = "inde_nascimento_divergente", "media"
             else:
-                tipo[i] = "ambiguo"
-        cont = pd.Series([a for a, _ in escolhido.values()]).value_counts()
-        for i, (a, cf) in escolhido.items():
-            if cont[a] > 1:
-                tipo[i] = "ambiguo"  # dois alunos de 2025 disputam o mesmo registro anterior
-                continue
-            assigned[i], tipo[i], conf[i] = a, f"inde_{ano}", cf
-            used.add(a)
+                metodo[i] = "ambiguo" if cand else "novo_sem_match"
+        elif pd.notna(ing) and int(ing) < 2025 and pd.notna(nasc):  # rota 2: sem INDE histórico
+            cand = [aid for aid, pf in perfil.items() if pf["genero"] == gen and int(ing) in pf["ingressos"]
+                    and any(mesma_data(nasc, d) for d in pf["nascs"])]
+            if len(cand) == 1:
+                escolha[i], metodo[i], conf[i] = cand[0], "nascimento_genero_ingresso", "media"
+            else:
+                metodo[i] = "ambiguo" if cand else "novo_ingresso_anterior_sem_vinculo"
+        else:
+            metodo[i] = "novo_sem_historico" if pd.isna(ing) or int(ing) >= 2025 else "novo_ingresso_anterior_sem_vinculo"
+    # regra 1:1 (um aluno anterior não pode ser reivindicado por dois alunos de 2025)
+    cont = pd.Series(list(escolha.values())).value_counts()
+    for i, a in list(escolha.items()):
+        if cont[a] > 1:
+            del escolha[i]
+            metodo[i], conf[i] = "ambiguo", "n/a"
     novo = "N25-" + p25.ra_origem.str.extract(r"(\d+)")[0].str.zfill(5)
-    p25["aluno_id"] = assigned.where(assigned.notna(), novo)
-    p25["vinculo_tipo"] = tipo.values
-    p25["vinculo_conf"] = conf.values
+    p25["aluno_id"] = [escolha.get(i, novo[i]) for i in p25.index]
+    p25["vinculo_tipo"] = [metodo[i] for i in p25.index]
+    p25["vinculo_conf"] = [conf.get(i, "n/a") if i in escolha else "n/a" for i in p25.index]
     return hist
+
+
+def remove_duplicatas(parts, raws):
+    """Remove registros repetidos no mesmo ano (mesmos valores em tudo, exceto RA, fase, turma e nome).
+
+    Só remove quando o registro tem avaliações preenchidas (IDA, IAA, IPS, IPP ou IPV), o que torna a coincidência
+    de todos os campos praticamente impossível para alunos diferentes. Registros iguais sem nenhuma avaliação
+    (ex.: dois formados com o mesmo nascimento) podem ser gêmeos: ficam e recebem flag_possivel_duplicata = 1.
+    """
+    removidos = []
+    for ano in ANOS:
+        r, p = raws[ano], parts[ano]
+        chave = [c for c in r.columns if c not in ("RA", "Fase", "Turma", "Nome", "Nome Anonimizado")]
+        rep = r.duplicated(subset=chave, keep=False)
+        com_aval = p[["ida", "iaa", "ips", "ipp", "ipv"]].notna().any(axis=1)  # IEG = 0 aparece em quem não foi avaliado
+        tira = r.duplicated(subset=chave, keep="first") & com_aval
+        p["flag_possivel_duplicata"] = (rep & ~com_aval).astype(int)
+        k = r[chave].apply(lambda linha: "|".join(map(str, linha.values)), axis=1)
+        primeiro = r.groupby(k)["RA"].first()
+        for i in r.index[tira]:
+            removidos.append(dict(ano=ano, ra_removido=r.at[i, "RA"], ra_mantido=primeiro[k[i]]))
+        raws[ano] = r[~tira]
+        parts[ano] = p[~tira]
+    return pd.DataFrame(removidos, columns=["ano", "ra_removido", "ra_mantido"])
 
 
 def main():
@@ -237,15 +337,24 @@ def main():
     raws = pd.read_excel(RAW, sheet_name=None)
     raws = {ano: raws[f"PEDE{ano}"] for ano in ANOS}
     parts = {ano: load_year(ano, raws[ano]) for ano in ANOS}
+    removidos = remove_duplicatas(parts, raws)
     hist25 = link_ids(parts, raws)
     silver = pd.concat([parts[a] for a in ANOS], ignore_index=True)
     cols = ["ano", "aluno_id", "ra_origem", "vinculo_tipo", "vinculo_conf", "fase_num", "fase_equiv_2022_24",
             "estrutura_fases", "grupo_fase", "turma", "fase_ideal_num", "defasagem", "faixa_defasagem", "genero",
-            "idade", "ano_nasc", "ano_ingresso", "instituicao_tipo", "ian", "ida", "ieg", "iaa", "ips", "ipp",
-            "ipv", "inde", "pedra", "mat", "por", "ing", "inde_calculado", "inde_dif"] + \
+            "idade", "ano_nasc", "ano_ingresso", "instituicao_tipo", "instituicao_detalhe", "ian", "ida", "ieg", "iaa",
+            "ips", "ipp", "ipv", "inde", "pedra", "mat", "por", "ing", "inde_calculado", "inde_dif",
+            "atingiu_pv", "indicado", "rec_psicologia"] + \
            [c for c in silver.columns if c.startswith("flag_")]
     silver = silver[cols]
     silver.to_csv(OUT / "silver_aluno_ano.csv", index=False, encoding="utf-8")
+    # de/para do RA de 2025 (sem dados pessoais): como cada RA de 2025 foi ligado ao histórico
+    leg_ra = silver[silver.ano <= 2024].groupby("aluno_id").ra_origem.first()
+    p25 = parts[2025]
+    de_para = pd.DataFrame({"ra_2025": p25.ra_origem.values, "aluno_id": p25.aluno_id.values,
+                            "ra_2022_2024": p25.aluno_id.map(leg_ra).values,
+                            "metodo_vinculo": p25.vinculo_tipo.values, "confianca": p25.vinculo_conf.values})
+    de_para.to_csv(OUT / "de_para_ra_2025.csv", index=False, encoding="utf-8")
 
     dq = []
 
@@ -255,7 +364,7 @@ def main():
 
     for a in ANOS:
         p, r = parts[a], raws[a]
-        chk("DQ01", "Linhas na aba", a, len(p), "-", True, "info")
+        chk("DQ01", "Linhas na aba (após remover duplicatas)", a, len(p), "-", True, "info")
         chk("DQ02", "RA único na aba", a, int(p.ra_origem.nunique()), len(p), p.ra_origem.is_unique)
         ian_regra = np.where(p.defasagem >= 0, 10, np.where(p.defasagem >= -2, 5, 2.5))
         n = int((p.ian != ian_regra).sum())
@@ -298,19 +407,25 @@ def main():
     vc = p25.vinculo_tipo.value_counts()
     for t, n in vc.items():
         chk("DQ16", f"Vínculo 2025 -> histórico: {t}", 2025, int(n), "-", True, "info")
-    lig = p25[p25.vinculo_tipo.str.startswith("inde_")]
-    chk("DQ17", "Vínculo 2025 com confiança 'media' (precisou de desempate)", 2025,
+    lig = p25[p25.vinculo_conf != "n/a"]
+    chk("DQ17", "Vínculo 2025 com confiança 'media' (sem INDE para confirmar ou nascimento divergente)", 2025,
         int((lig.vinculo_conf == "media").sum()), "-", True, "info")
-    # validação cruzada: INDE 23 / INDE 22 da aba 2025 versus INDE do aluno ligado nesses anos
-    for y, ano_ref in ((23, 2023), (22, 2022)):
+    # validação cruzada: INDE histórico da aba 2025 versus INDE do aluno ligado no ano original
+    for y, ano_ref in ((24, 2024), (23, 2023), (22, 2022)):
         ref = parts[ano_ref].set_index("aluno_id").inde
         h = pd.DataFrame({"aluno_id": lig.aluno_id.values, "h": hist25.loc[lig.index, f"inde{y}"].values}).dropna()
         h = h.join(ref.rename("ref"), on="aluno_id").dropna()
-        n = int(((h.h - h.ref).abs() < 1e-6).sum())
+        n = int(((h.h - h.ref).abs() < TOL_INDE).sum())
         chk("DQ18", f"Validação cruzada do vínculo 2025: INDE {2000 + y} da aba 2025 = INDE do aluno ligado", 2025,
-            f"{n} de {len(h)}", "100%", len(h) > 0 and n / len(h) >= 0.98)
+            f"{n} de {len(h)}", "100%", len(h) > 0 and n == len(h))
     chk("DQ19", "aluno_id único por ano", "todos", int(silver.groupby(["ano", "aluno_id"]).size().max()), 1,
         silver.groupby(["ano", "aluno_id"]).size().max() == 1)
+    for _, r in removidos.iterrows():
+        chk("DQ20", f"Registro duplicado removido ({r.ra_removido} repete {r.ra_mantido})", int(r.ano), 1, 0, False)
+    for a in ANOS:
+        n = int(parts[a].flag_possivel_duplicata.sum())
+        if n:
+            chk("DQ21", "Registros iguais sem avaliações (possível duplicata ou gêmeos): mantidos e sinalizados", a, n, 0, False)
     pd.DataFrame(dq).to_csv(OUT / "dq_checks.csv", index=False, encoding="utf-8")
     print(f"silver_aluno_ano.csv: {len(silver)} linhas, {silver.aluno_id.nunique()} alunos distintos")
     print(pd.DataFrame(dq).to_string(index=False))

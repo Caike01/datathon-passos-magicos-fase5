@@ -2,7 +2,7 @@
 
 Reprodução: `python src/analise.py` (gera as tabelas e os gráficos em `docs/analise/`; os números abaixo vêm de `docs/analise/relatorio_numerico.txt`).
 
-**População:** grupo regular (3.872 registros aluno-ano em 2022 a 2025), indicadores truncados em 10. Pares de anos consecutivos do mesmo aluno: 581 (2022→23), 667 (2023→24) e 719 (2024→25).
+**População:** grupo regular (3.871 registros aluno-ano em 2022 a 2025), indicadores truncados em 10. Pares de anos consecutivos do mesmo aluno: 581 (2022→23), 667 (2023→24) e 723 (2024→25).
 **Convenção:** [Fato] vem direto dos dados; [Interpretação] é leitura do que o fato significa; [Hipótese] não foi testada; [Recomendação] é ação sugerida. Associações **não** são causalidade.
 **Cautelas que valem para tudo:** (1) em 2025 a estrutura de fases mudou, então comparações de fase e de defasagem com anos anteriores são frágeis (ver Q11); (2) IPV, IPP, IPS e IAA são avaliações (humanas ou por questionário), com avaliadores diferentes ao longo do tempo; (3) o INDE é soma ponderada de IAN, IDA, IEG, IAA, IPS, IPP e IPV, então relacioná-lo a esses componentes é em parte aritmético.
 
@@ -12,7 +12,7 @@ Reprodução: `python src/analise.py` (gera as tabelas e os gráficos em `docs/a
 | 2022 | 860 | 259 (30,1%) | 573 (66,6%) | 28 (3,3%) |
 | 2023 | 951 | 399 (42,0%) | 538 (56,6%) | 14 (1,5%) |
 | 2024 | 1.029 | 495 (48,1%) | 531 (51,6%) | 3 (0,3%) |
-| 2025 | 1.032 | 415 (40,2%) | 543 (52,6%) | 74 (7,2%) |
+| 2025 | 1.031 | 414 (40,2%) | 543 (52,7%) | 74 (7,2%) |
 
 - [Fato] A maioria dos alunos está em defasagem moderada em todos os anos. De 2022 a 2024 a parcela em fase subiu de 30% para 48% e a severa caiu de 3,3% para 0,3%.
 - [Fato] Em 2022 a 2024, 84,1% dos alunos de 16 anos ou mais estavam em atraso, contra 53% a 59% nas outras faixas de idade.
@@ -24,7 +24,7 @@ Reprodução: `python src/analise.py` (gera as tabelas e os gráficos em `docs/a
 | 2022 | 6,09 (5,95 a 6,22) | — | — |
 | 2023 | 6,66 (6,56 a 6,77) | +0,12 (−0,02 a +0,25), p = 0,37 | 46,7% |
 | 2024 | 6,38 (6,25 a 6,51) | −0,45 (−0,60 a −0,32), p < 0,001 | 42,4% |
-| 2025 | 5,94 (5,83 a 6,06) | −0,58 (−0,71 a −0,44), p < 0,001 | 33,4% |
+| 2025 | 5,94 (5,83 a 6,05) | −0,59 (−0,72 a −0,44), p < 0,001 | 33,3% |
 
 - [Fato] A alta de 2023 na média (+0,57) é quase toda efeito de composição: entre os mesmos alunos a variação foi +0,12 e não distinguível de zero.
 - [Fato] Em 2024 e 2025 os mesmos alunos pioram, com significância, em duas transições seguidas.
@@ -34,7 +34,7 @@ Reprodução: `python src/analise.py` (gera as tabelas e os gráficos em `docs/a
 ## Q3. Engajamento (IEG) × desempenho (IDA) e ponto de virada (IPV)
 - [Fato] Correlação de Spearman do IEG com o IDA: 0,45 a 0,60 por ano; com o IPV: 0,49 a 0,59.
 - [Fato] Quartis de IEG dentro do ano: no menor quartil 38,4% dos alunos estão em Quartzo e 0,8% em Topázio; no maior, 0% em Quartzo e 58,3% em Topázio (IDA médio 4,81 contra 7,37; IPV 6,58 contra 8,24). Gráfico: `fig_q3_ieg_pedra.png`.
-- [Fato] Combinação de IDA ≥ 7 e IEG ≥ 8,5: 1.224 alunos, 64,7% Topázio e 0% Quartzo. IDA < 7 e IEG < 8,5: 1.306 alunos, 31,1% Quartzo e 0,6% Topázio. Só um dos dois altos: 15% a 17% Topázio.
+- [Fato] Combinação de IDA ≥ 7 e IEG ≥ 8,5: 1.223 alunos, 64,7% Topázio e 0% Quartzo. IDA < 7 e IEG < 8,5: 1.306 alunos, 31,1% Quartzo e 0,6% Topázio. Só um dos dois altos: 15% a 17% Topázio.
 - [Interpretação] Engajamento alto está associado a melhor desempenho e a mais pontos de virada, e um indicador alto sozinho não basta para chegar ao Topázio.
 - [Limite] A associação com pedra é em parte aritmética (o IEG pesa 0,2 no INDE). O IEG de 2024 tem 726 valores distintos contra 54 a 75 nos outros anos, o que sugere outro método de cálculo (ver Q11).
 
@@ -48,10 +48,10 @@ Reprodução: `python src/analise.py` (gera as tabelas e os gráficos em `docs/a
 
 ## Q5. Aspectos psicossociais (IPS) e mudanças de desempenho ou engajamento
 - [Fato] Correlação entre a variação do IPS e a variação do IDA: 0,05 (2023), 0,02 (2024), 0,11 (2025) e 0,006 no conjunto; com a variação do IEG: 0,03, 0,03, 0,15 e −0,06. O IPS do ano anterior também não prevê variações (|ρ| ≤ 0,07).
-- [Fato] Alunos cujo IPS caiu 1 ponto ou mais, ficou estável ou subiu 1 ponto ou mais tiveram variação de IDA de −0,31, −0,31 e −0,39: praticamente igual. O IPS tem só 12 a 31 valores distintos por ano e mudou 1 ponto ou mais em 64% dos alunos, o que sugere muito ruído de medida.
+- [Fato] Alunos cujo IPS caiu 1 ponto ou mais, ficou estável ou subiu 1 ponto ou mais tiveram variação de IDA de −0,31, −0,31 e −0,40: praticamente igual. O IPS tem só 12 a 31 valores distintos por ano e mudou 1 ponto ou mais em 64% dos alunos, o que sugere muito ruído de medida.
 - [Interpretação] **Não há padrão psicossocial robusto associado a mudanças de desempenho ou de engajamento** nestes dados. 2025 mostra a única associação positiva fraca (0,11 e 0,15), que vale acompanhar.
 - [Limite] A ausência de associação pode vir da baixa resolução do IPS, não de ausência de efeito. Não dá para afastar nem confirmar relação com os dados disponíveis.
-- [Recomendação] Para a equipe pedagógica, a revisão qualitativa de casos (por exemplo, os 643 pares com queda de 1 ponto ou mais) é mais informativa do que a regra estatística.
+- [Recomendação] Para a equipe pedagógica, a revisão qualitativa de casos (por exemplo, os 644 pares com queda de 1 ponto ou mais) é mais informativa do que a regra estatística.
 
 ## Q6. Psicopedagógico (IPP) × defasagem (IAN)
 | Ano | IPP médio: em fase | moderada | severa | Kruskal-Wallis p | ρ(IPP, defasagem) |
@@ -67,37 +67,37 @@ Reprodução: `python src/analise.py` (gera as tabelas e os gráficos em `docs/a
 
 ## Q7. Ponto de virada (IPV)
 - [Fato] Correlações do IPV (todos os anos): IPP 0,68; IDA 0,60; IEG 0,55; IAN 0,22; IPS 0,12; IAA 0,14.
-- [Fato] Em regressão padronizada (2023 a 2025, n = 2.992, R² = 0,63): IPP 0,50; IDA 0,24; IEG 0,23; IAN 0,07; IPS −0,03; IAA −0,05. Sem o IPP o R² cai para 0,44. Gráfico: `fig_q7_ipv.png`.
+- [Fato] Em regressão padronizada (2023 a 2025, n = 2.991, R² = 0,63): IPP 0,50; IDA 0,24; IEG 0,23; IAN 0,07; IPS −0,03; IAA −0,05. Sem o IPP o R² cai para 0,44. Gráfico: `fig_q7_ipv.png`.
 - [Fato] Em 2022, "Atingiu PV = Sim" ocorre em 113 alunos, **todos com IPV ≥ 8,375**, e nenhum aluno com IPV ≤ 8,333 atingiu: o ponto de virada equivale a um corte de IPV em torno de 8,35. Alunos acima do corte têm IDA 7,66 e IEG 9,27, contra 5,86 e 8,06 abaixo.
 - [Interpretação] Os indicadores acadêmicos e de engajamento **e a avaliação pedagógica (IPP)** estão associados ao IPV; os psicossociais e a autoavaliação praticamente não. Alunos com trajetórias distintas se diferenciam sobretudo pelo IDA e pelo IEG.
 - [Limite] O IPV e o IPP são avaliações da mesma equipe, então parte da associação pode ser efeito do avaliador. Se o corte de 2022 valesse nos outros anos, a taxa de ponto de virada oscilaria entre 13% (2022), 35% (2023), 16% (2024) e 27% (2025), o que indica que o IPV **não tem calibração estável** entre anos. O rótulo "Atingiu PV" só existe em 2022.
 
 ## Q8. Visão multidimensional e INDE
-- [Fato] Como o INDE é uma soma ponderada, a correlação dos componentes com ele é em parte aritmética e não informa sobre "efeito". Por isso decompus a diferença entre as médias de INDE de Topázio e Quartzo (3,10 pontos; 872 e 302 registros, 2023 a 2025) na contribuição de cada componente (peso × diferença de média). Gráfico: `fig_q8_decomposicao_inde.png`.
+- [Fato] Como o INDE é uma soma ponderada, a correlação dos componentes com ele é em parte aritmética e não informa sobre "efeito". Por isso decompus a diferença entre as médias de INDE de Topázio e Quartzo (3,10 pontos; 871 e 302 registros, 2023 a 2025) na contribuição de cada componente (peso × diferença de média). Gráfico: `fig_q8_decomposicao_inde.png`.
 - [Fato] IDA 27,7%; IEG 21,4%; IPV 18,4%; IAN 10,6%; IAA 9,0%; IPS 6,7%; IPP 6,2%.
 - [Fato] Combinações: IDA ≥ 7 e IEG ≥ 8,5 → INDE médio 8,2 (64,7% Topázio); IDA < 7 e IEG < 8,5 → 6,3 (31,1% Quartzo); um dos dois alto → 7,4 a 7,5.
 - [Interpretação] **Os resultados mais favoráveis combinam desempenho acadêmico e engajamento altos; os mais desfavoráveis combinam os dois baixos.** IDA, IEG e IPV respondem por dois terços da distância entre as pedras extremas.
 
 ## Q9. Situações de risco: regra de priorização e modelo preditivo
-**Definição do alvo.** Aluno do grupo regular que **não estava em Quartzo** (INDE ≤ 6) e passa a Quartzo no ano seguinte. Taxa: 6,7% (2022→23), 8,2% (2023→24) e 10,5% (2024→25). Quem já está em Quartzo já é identificado pelo próprio INDE; o objetivo da regra é o alerta antecipado.
+**Definição do alvo.** Aluno do grupo regular que **não estava em Quartzo** (INDE ≤ 6) e passa a Quartzo no ano seguinte. Taxa: 6,7% (2022→23), 8,2% (2023→24) e 10,4% (2024→25). Quem já está em Quartzo já é identificado pelo próprio INDE; o objetivo da regra é o alerta antecipado.
 
 **Regra transparente** (bandeiras escolhidas no treino, com lift ≥ 1,5 e cobertura ≥ 8%): INDE até 7; IEG abaixo de 7,5; IDA abaixo de 5,5; IPV abaixo de 7. Prioridade **Alta** = 3 ou 4 bandeiras; **Média** = 2; **Baixa** = 0 ou 1.
 
 | Faixa (teste 2024→25) | Alunos | % dos alunos | Passaram a Quartzo | Taxa | % dos eventos capturados |
 |---|---|---|---|---|---|
-| Alta | 85 | 12,6% | 26 | 30,6% | 36,6% |
-| Média | 73 | 10,8% | 21 | 28,8% | 29,6% |
-| Baixa | 519 | 76,7% | 24 | 4,6% | 33,8% |
+| Alta | 85 | 12,5% | 26 | 30,6% | 36,6% |
+| Média | 73 | 10,7% | 21 | 28,8% | 29,6% |
+| Baixa | 523 | 76,8% | 24 | 4,6% | 33,8% |
 
-- [Fato] No teste fora da amostra, as faixas Alta e Média (23% dos alunos) capturam 66% dos eventos, com taxa de 29% a 31% contra 4,6% na Baixa (média geral 10,5%). Gráfico: `fig_q9_regra_risco.png`.
-- [Fato] Aplicada a 2025 (previsão para 2026), a regra marca **157 alunos em prioridade Alta e 103 em Média**, de 907 regulares fora do Quartzo.
+- [Fato] No teste fora da amostra, as faixas Alta e Média (23% dos alunos) capturam 66% dos eventos, com taxa de 29% a 31% contra 4,6% na Baixa (média geral 10,4%). Gráfico: `fig_q9_regra_risco.png`.
+- [Fato] Aplicada a 2025 (previsão para 2026), a regra marca **157 alunos em prioridade Alta e 103 em Média**, de 906 regulares fora do Quartzo.
 - [Interpretação] A regra é útil para priorizar o acompanhamento, e a prioridade Média é tão arriscada quanto a Alta no teste.
 
 **Viabilidade de um modelo preditivo.**
 - [Fato] A estrutura temporal permite (3 transições, mesmos alunos ligados por `aluno_id`), mas o rótulo é derivado (não há evasão nem ponto de virada explícitos depois de 2022) e há poucos eventos: 35, 51 e 71 por transição.
-- [Fato] Regressão logística com 7 indicadores, treinada em 2022→23 e 2023→24 e testada em 2024→25: AUC 0,842 (IC 0,796 a 0,886). Usar só o INDE do ano anterior dá AUC 0,836 (IC 0,791 a 0,879). **A diferença é +0,006 (IC −0,012 a +0,024): o modelo não acrescenta valor.**
+- [Fato] Regressão logística com 7 indicadores, treinada em 2022→23 e 2023→24 e testada em 2024→25: AUC 0,843 (IC 0,795 a 0,886). Usar só o INDE do ano anterior dá AUC 0,837 (IC 0,790 a 0,880). **A diferença é +0,006 (IC −0,012 a +0,023): o modelo não acrescenta valor.**
 - [Interpretação] **O modelo é tecnicamente viável, mas não se justifica agora**: a informação está quase toda no INDE atual, e a regra simples entrega a mesma capacidade com total transparência.
-- [Limites] Os limiares foram definidos nos dados de treino; o teste tem uma única transição; a taxa-base em 2025 (10,5%) é maior que no treino (7,5%), possivelmente afetada pela reestruturação; a bandeira "INDE até 7" já embute informação dos outros componentes. A regra mede priorização, não diagnóstico.
+- [Limites] Os limiares foram definidos nos dados de treino; o teste tem uma única transição; a taxa-base em 2025 (10,4%) é maior que no treino (7,5%), possivelmente afetada pela reestruturação; a bandeira "INDE até 7" já embute informação dos outros componentes. A regra mede priorização, não diagnóstico.
 
 ## Q10. Efetividade do programa
 (Dec. D1: Quartzo, Ágata, Ametista e Topázio são faixas de INDE, não fases; analisei as pedras e as fases Alfa a 10.)
@@ -106,7 +106,7 @@ Reprodução: `python src/analise.py` (gera as tabelas e os gráficos em `docs/a
 |---|---|---|---|---|---|---|
 | 2022→23 | 51,2% | 24,4% | 24,4% | 64,6% | 57,3% | −0,03 (−0,09 a +0,04) |
 | 2023→24 | 50,2% | 24,1% | 25,8% | 52,4% | 65,7% | −0,04 (−0,10 a +0,02) |
-| 2024→25 | 51,3% | 16,1% | 32,5% | 31,0% | 69,4% | −0,22 (−0,28 a −0,15) |
+| 2024→25 | 51,2% | 16,2% | 32,6% | 31,0% | 69,2% | −0,22 (−0,28 a −0,15) |
 
 - [Fato] Entre os mesmos alunos, o INDE não mostra evolução positiva: variação média próxima de zero em 2023 e 2024 e queda em 2025. A metade permanece na mesma pedra.
 - [Fato] Em corte transversal o INDE é maior nas fases finais (2024: 7,84 na fase 6 e 8,39 na fase 7, contra 7,11 na fase 3; 2025: 8,20 e 8,21 contra 7,14), mas não cresce de forma regular nas fases iniciais.
@@ -114,7 +114,7 @@ Reprodução: `python src/analise.py` (gera as tabelas e os gráficos em `docs/a
 - [Limites que impedem atribuir mudanças ao programa] não há grupo de controle; não há registro de saída, então só vemos quem fica; idade e fase andam juntas; a numeração das fases mudou em 2025; IPV, IPP e IAA são avaliações subjetivas com calibração variável; e a regressão à média explica parte da alta dos alunos em Quartzo (64,6% sobem em 2023, 31,0% em 2025).
 
 ## Q11. Descobertas fora das perguntas anteriores e recomendações
-**1. A defasagem de 2025 não é comparável com a dos anos anteriores.** [Fato] Para os mesmos alunos, a fase efetiva avançou +0,68 e +0,73 em 2023 e 2024, e **+2,22 em 2025**; a fase ideal, +0,55, +0,50 e **+2,78**. A defasagem média passou de +0,13 e +0,24 para −0,55, e 50,5% dos alunos "pioraram" contra 18% nos anos anteriores. Das 66 transições para defasagem severa com vínculo, 65 vinham da moderada. Por idade, a defasagem média de 13 a 15 anos foi de −0,1 a −0,5 em 2024 para −1,1 a −1,6 em 2025. Gráfico: `fig_q11_defasagem_2025.png`. [Interpretação] O salto de 0,3% para 7,2% de defasagem severa reflete em grande parte a nova tabela de fases, não necessariamente piora pedagógica. [Recomendação] Recalcular a defasagem histórica com a tabela de 2025 (ou o inverso) antes de qualquer comparação.
+**1. A defasagem de 2025 não é comparável com a dos anos anteriores.** [Fato] Para os mesmos alunos, a fase efetiva avançou +0,68 e +0,73 em 2023 e 2024, e **+2,21 em 2025**; a fase ideal, +0,55, +0,50 e **+2,78**. A defasagem média passou de +0,13 e +0,24 para −0,55, e 50,5% dos alunos "pioraram" contra 18% nos anos anteriores. Das 66 transições para defasagem severa com vínculo, 65 vinham da moderada. Por idade, a defasagem média de 13 a 15 anos foi de −0,1 a −0,5 em 2024 para −1,1 a −1,6 em 2025. Gráfico: `fig_q11_defasagem_2025.png`. [Interpretação] O salto de 0,3% para 7,2% de defasagem severa reflete em grande parte a nova tabela de fases, não necessariamente piora pedagógica. [Recomendação] Recalcular a defasagem histórica com a tabela de 2025 (ou o inverso) antes de qualquer comparação.
 
 **2. IEG é o indicador mais associado a bons resultados e é o mais acionável** (Q3): alunos no quartil superior de engajamento têm 58% em Topázio e nenhum em Quartzo.
 
@@ -138,4 +138,4 @@ Reprodução: `python src/analise.py` (gera as tabelas e os gráficos em `docs/a
 | 7 | Estudar a lacuna escola privada × pública | Médio | Média | Moderada |
 
 ## Limitações gerais
-Amostra por transição de 581 a 719 alunos; apenas 4 anos; sem grupo de controle e sem registro de saída; avaliações subjetivas; reestruturação das fases em 2025; vínculo de 2025 inferido (747 alunos ligados pelo INDE histórico); testes múltiplos sem correção, então p-valores isolados devem ser lidos com cautela.
+Amostra por transição de 581 a 723 alunos; apenas 4 anos; sem grupo de controle e sem registro de saída; avaliações subjetivas; reestruturação das fases em 2025; vínculo de 2025 inferido (758 alunos ligados ao histórico, 753 deles com INDE e data de nascimento confirmados); testes múltiplos sem correção, então p-valores isolados devem ser lidos com cautela.

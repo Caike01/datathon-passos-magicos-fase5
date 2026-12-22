@@ -1,6 +1,8 @@
 -- =====================================================================================
 -- Passos Mágicos / Datathon Fase 5 - CAMADA OURO (views analíticas)
 -- Entrada : tabela silver_aluno_ano (1 linha por aluno-ano; gerada por src/pede_prep.py)
+-- Modelo  : fato aluno-ano (gold_aluno_ano) + dimensão do aluno (gold_dim_aluno) + de/para do RA de 2025
+--           (gold_de_para_ra_2025), derivados da prata; nenhuma tabela extra precisa ser carregada.
 -- Execução: Databricks (Spark SQL). Escrito em SQL portável para também rodar em sqlite3 (tests/).
 -- Regras  : indicadores > 10 são truncados em 10 AQUI (a prata preserva o valor bruto);
 --           comparações entre fases/anos usam apenas grupo_fase = 'Regular' (Casa Mágica,
@@ -28,6 +30,7 @@ SELECT
   CAST(idade AS INT)               AS idade,
   CAST(ano_ingresso AS INT)        AS ano_ingresso,
   instituicao_tipo,
+  instituicao_detalhe,
   CASE WHEN ian > 10 THEN 10 ELSE ian END AS ian,
   CASE WHEN ida > 10 THEN 10 ELSE ida END AS ida,
   CASE WHEN ieg > 10 THEN 10 ELSE ieg END AS ieg,
@@ -39,7 +42,7 @@ SELECT
   pedra,
   mat, por, ing,
   flag_ind_acima_10, flag_zero_ida, flag_zero_ieg, flag_zero_iaa, flag_sem_indicadores,
-  flag_fase_inconsistente, flag_outlier_defasagem, flag_placeholder_incluir
+  flag_fase_inconsistente, flag_outlier_defasagem, flag_placeholder_incluir, flag_possivel_duplicata
 FROM silver_aluno_ano;
 
 -- 2) KPIs por ano e fase (apenas grupo regular) -------------------------------------
@@ -126,3 +129,39 @@ SELECT
 FROM gold_variacao_anual
 WHERE pedra_anterior IS NOT NULL AND pedra IS NOT NULL
 GROUP BY ano, pedra_anterior, pedra;
+
+-- 8) Dimensão do aluno: 1 linha por aluno (modelo em estrela, proposta do grupo) -----
+CREATE OR REPLACE VIEW gold_dim_aluno AS
+WITH u AS (
+  SELECT aluno_id, ano, ra_origem, genero, ano_nasc, ano_ingresso, grupo_fase, vinculo_tipo, vinculo_conf,
+         ROW_NUMBER() OVER (PARTITION BY aluno_id ORDER BY ano DESC) AS rn
+  FROM silver_aluno_ano
+)
+SELECT
+  aluno_id,
+  MAX(CASE WHEN rn = 1 THEN genero END)            AS genero,
+  MAX(CASE WHEN rn = 1 THEN ano_nasc END)          AS ano_nasc,
+  MIN(ano_ingresso)                                AS ano_ingresso,
+  MIN(ano)                                         AS primeiro_ano,
+  MAX(ano)                                         AS ultimo_ano,
+  COUNT(*)                                         AS anos_na_base,
+  MAX(CASE WHEN rn = 1 THEN grupo_fase END)        AS grupo_fase_ultimo_ano,
+  MAX(CASE WHEN ano <= 2024 THEN ra_origem END)    AS ra_2022_2024,
+  MAX(CASE WHEN ano = 2025 THEN ra_origem END)     AS ra_2025,
+  MAX(CASE WHEN ano = 2025 THEN vinculo_tipo END)  AS vinculo_2025_metodo,
+  MAX(CASE WHEN ano = 2025 THEN vinculo_conf END)  AS vinculo_2025_confianca
+FROM u
+GROUP BY aluno_id;
+
+-- 9) De/para do RA de 2025 (o RA foi renumerado em 2025) ----------------------------
+CREATE OR REPLACE VIEW gold_de_para_ra_2025 AS
+SELECT
+  s.ra_origem     AS ra_2025,
+  s.aluno_id,
+  l.ra_2022_2024,
+  s.vinculo_tipo  AS metodo_vinculo,
+  s.vinculo_conf  AS confianca
+FROM silver_aluno_ano s
+LEFT JOIN (SELECT aluno_id, MAX(ra_origem) AS ra_2022_2024 FROM silver_aluno_ano WHERE ano <= 2024 GROUP BY aluno_id) l
+  ON l.aluno_id = s.aluno_id
+WHERE s.ano = 2025;

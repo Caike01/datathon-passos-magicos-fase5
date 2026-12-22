@@ -5,9 +5,9 @@ USE SCHEMA passos_magicos;
 
 COMMENT ON TABLE gold_aluno_ano IS 'Fato principal: um aluno em um ano (2022 a 2025). Indicadores de 0 a 10 truncados em 10. Para comparar fases ou anos filtre flag_comparavel = 1.';
 COMMENT ON COLUMN gold_aluno_ano.ano IS 'Ano da base PEDE (2022 a 2025).';
-COMMENT ON COLUMN gold_aluno_ano.aluno_id IS 'Identificador anônimo do aluno, estável entre anos (RA em 2022 a 2024; em 2025 vinculado pelo INDE histórico).';
-COMMENT ON COLUMN gold_aluno_ano.vinculo_tipo IS 'Origem do vínculo com o histórico: ra, novo, inde_2024, inde_2023, novo_sem_historico, novo_sem_match ou ambiguo.';
-COMMENT ON COLUMN gold_aluno_ano.vinculo_conf IS 'Confiança do vínculo: alta, media (precisou de desempate) ou n/a.';
+COMMENT ON COLUMN gold_aluno_ano.aluno_id IS 'Identificador anônimo do aluno, estável entre anos (RA em 2022 a 2024; em 2025 vinculado ao histórico por INDE, gênero e data de nascimento).';
+COMMENT ON COLUMN gold_aluno_ano.vinculo_tipo IS 'Origem do vínculo com o histórico. 2022-2024: ra (aluno já visto) ou novo. 2025: inde_nascimento, nascimento_genero_ingresso, novo_sem_historico ou novo_ingresso_anterior_sem_vinculo.';
+COMMENT ON COLUMN gold_aluno_ano.vinculo_conf IS 'Confiança do vínculo: alta (INDE histórico confirmado), media (sem INDE para confirmar) ou n/a (aluno novo).';
 COMMENT ON COLUMN gold_aluno_ano.fase IS 'Fase do programa no ano (0 = Alfa). A estrutura de fases mudou em 2025; para comparar anos use fase_equiv.';
 COMMENT ON COLUMN gold_aluno_ano.fase_equiv IS 'Fase harmonizada para a estrutura 2022-2024 (2025 traduzida pela tabela de equivalência do documento PEDE). Nula na Casa Mágica.';
 COMMENT ON COLUMN gold_aluno_ano.estrutura_fases IS 'Estrutura de fases vigente no ano: 2022-2024 ou 2025.';
@@ -18,7 +18,8 @@ COMMENT ON COLUMN gold_aluno_ano.faixa_defasagem IS 'Em fase (defasagem >= 0), M
 COMMENT ON COLUMN gold_aluno_ano.genero IS 'Feminino ou Masculino.';
 COMMENT ON COLUMN gold_aluno_ano.idade IS 'Idade do aluno no ano, em anos.';
 COMMENT ON COLUMN gold_aluno_ano.ano_ingresso IS 'Ano de ingresso na associação. Não confiável: diverge entre abas para o mesmo aluno.';
-COMMENT ON COLUMN gold_aluno_ano.instituicao_tipo IS 'Tipo da escola: Pública, Privada, Concluiu EM / Formado ou Não informado.';
+COMMENT ON COLUMN gold_aluno_ano.instituicao_tipo IS 'Tipo da escola: Pública, Privada, Concluiu EM / Formado ou Não informado. Use para comparar pública e privada.';
+COMMENT ON COLUMN gold_aluno_ano.instituicao_detalhe IS 'Categoria detalhada da instituição de ensino (ex.: Privada - Apadrinhamento, Privada - Bolsa 100%, Privada - Rede Decisão (parceira)).';
 COMMENT ON COLUMN gold_aluno_ano.ian IS 'Indicador de Adequação de Nível (0 a 10): 10 em fase, 5 defasagem moderada, 2,5 severa.';
 COMMENT ON COLUMN gold_aluno_ano.ida IS 'Indicador de Desempenho Acadêmico (0 a 10): média de Matemática, Português e Inglês.';
 COMMENT ON COLUMN gold_aluno_ano.ieg IS 'Indicador de Engajamento (0 a 10) nas tarefas e atividades.';
@@ -39,6 +40,7 @@ COMMENT ON COLUMN gold_aluno_ano.flag_sem_indicadores IS '1 se o aluno não tem 
 COMMENT ON COLUMN gold_aluno_ano.flag_fase_inconsistente IS '1 se a fase difere de fase ideal + defasagem (7 casos).';
 COMMENT ON COLUMN gold_aluno_ano.flag_outlier_defasagem IS '1 se a defasagem é <= -5, possível erro de cadastro.';
 COMMENT ON COLUMN gold_aluno_ano.flag_placeholder_incluir IS '1 se o INDE ou a pedra vinha com o texto INCLUIR na base original (2024).';
+COMMENT ON COLUMN gold_aluno_ano.flag_possivel_duplicata IS '1 se o registro é igual a outro do mesmo ano e não tem avaliações (possível duplicata ou gêmeos); mantido na base.';
 
 COMMENT ON TABLE gold_kpis_ano IS 'KPIs gerais por ano. Médias e percentuais do grupo regular; n_registros inclui todos os grupos.';
 COMMENT ON COLUMN gold_kpis_ano.ano IS 'Ano da base PEDE (2022 a 2025).';
@@ -76,7 +78,7 @@ COMMENT ON COLUMN gold_defasagem_ano_fase.pct_na_fase IS 'Percentual que a faixa
 
 COMMENT ON TABLE gold_trajetoria IS 'Valores do ano anterior do mesmo aluno. View técnica de apoio.';
 COMMENT ON COLUMN gold_trajetoria.ano IS 'Ano da base PEDE (2022 a 2025).';
-COMMENT ON COLUMN gold_trajetoria.aluno_id IS 'Identificador anônimo do aluno, estável entre anos (RA em 2022 a 2024; em 2025 vinculado pelo INDE histórico).';
+COMMENT ON COLUMN gold_trajetoria.aluno_id IS 'Identificador anônimo do aluno, estável entre anos (RA em 2022 a 2024; em 2025 vinculado ao histórico por INDE, gênero e data de nascimento).';
 COMMENT ON COLUMN gold_trajetoria.fase_equiv IS 'Fase harmonizada para a estrutura 2022-2024 (2025 traduzida pela tabela de equivalência do documento PEDE). Nula na Casa Mágica.';
 COMMENT ON COLUMN gold_trajetoria.grupo_fase IS 'Regular, Casa Mágica, Universitário ou Formado. Só Regular entra em médias por fase e comparações.';
 COMMENT ON COLUMN gold_trajetoria.defasagem IS 'Fase efetiva menos fase ideal pela idade. Valor negativo indica atraso, em anos.';
@@ -95,7 +97,7 @@ COMMENT ON COLUMN gold_trajetoria.defasagem_anterior IS 'Defasagem do mesmo alun
 
 COMMENT ON TABLE gold_variacao_anual IS 'Variação ano a ano dos mesmos alunos (anos consecutivos, grupo regular). Use para evolução individual.';
 COMMENT ON COLUMN gold_variacao_anual.ano IS 'Ano da base PEDE (2022 a 2025).';
-COMMENT ON COLUMN gold_variacao_anual.aluno_id IS 'Identificador anônimo do aluno, estável entre anos (RA em 2022 a 2024; em 2025 vinculado pelo INDE histórico).';
+COMMENT ON COLUMN gold_variacao_anual.aluno_id IS 'Identificador anônimo do aluno, estável entre anos (RA em 2022 a 2024; em 2025 vinculado ao histórico por INDE, gênero e data de nascimento).';
 COMMENT ON COLUMN gold_variacao_anual.fase_equiv IS 'Fase harmonizada para a estrutura 2022-2024 (2025 traduzida pela tabela de equivalência do documento PEDE). Nula na Casa Mágica.';
 COMMENT ON COLUMN gold_variacao_anual.inde IS 'Índice de Desenvolvimento Educacional (global): 0,1 IAN + 0,2 IDA + 0,2 IEG + 0,1 IAA + 0,1 IPS + 0,1 IPP + 0,2 IPV.';
 COMMENT ON COLUMN gold_variacao_anual.inde_anterior IS 'INDE do mesmo aluno no ano anterior.';
@@ -112,3 +114,24 @@ COMMENT ON COLUMN gold_transicao_pedra.ano IS 'Ano da base PEDE (2022 a 2025).';
 COMMENT ON COLUMN gold_transicao_pedra.pedra_anterior IS 'Pedra do mesmo aluno no ano anterior.';
 COMMENT ON COLUMN gold_transicao_pedra.pedra IS 'Faixa do INDE no ano: Quartzo (até 6), Ágata (6 a 7), Ametista (7 a 8), Topázio (acima de 8). NÃO é fase do programa.';
 COMMENT ON COLUMN gold_transicao_pedra.n_alunos IS 'Quantidade de alunos.';
+
+COMMENT ON TABLE gold_dim_aluno IS 'Dimensão do aluno: uma linha por aluno, com gênero, ano de nascimento, primeiro e último ano na base, RAs e vínculo de 2025.';
+COMMENT ON COLUMN gold_dim_aluno.aluno_id IS 'Identificador anônimo do aluno, estável entre anos (RA em 2022 a 2024; em 2025 vinculado ao histórico por INDE, gênero e data de nascimento).';
+COMMENT ON COLUMN gold_dim_aluno.genero IS 'Feminino ou Masculino.';
+COMMENT ON COLUMN gold_dim_aluno.ano_nasc IS 'Ano de nascimento do aluno (a data completa não é publicada).';
+COMMENT ON COLUMN gold_dim_aluno.ano_ingresso IS 'Ano de ingresso na associação. Não confiável: diverge entre abas para o mesmo aluno.';
+COMMENT ON COLUMN gold_dim_aluno.primeiro_ano IS 'Primeiro ano em que o aluno aparece na base.';
+COMMENT ON COLUMN gold_dim_aluno.ultimo_ano IS 'Último ano em que o aluno aparece na base.';
+COMMENT ON COLUMN gold_dim_aluno.anos_na_base IS 'Quantidade de anos em que o aluno aparece na base (1 a 4).';
+COMMENT ON COLUMN gold_dim_aluno.grupo_fase_ultimo_ano IS 'Grupo de fase do aluno no último ano em que aparece.';
+COMMENT ON COLUMN gold_dim_aluno.ra_2022_2024 IS 'RA do aluno em 2022 a 2024 (estável nesses anos).';
+COMMENT ON COLUMN gold_dim_aluno.ra_2025 IS 'RA do aluno em 2025 (numeração nova; não equivale ao RA de 2022 a 2024).';
+COMMENT ON COLUMN gold_dim_aluno.vinculo_2025_metodo IS 'Como o RA de 2025 foi ligado ao histórico (ver vinculo_tipo).';
+COMMENT ON COLUMN gold_dim_aluno.vinculo_2025_confianca IS 'Confiança do vínculo de 2025: alta, media ou n/a.';
+
+COMMENT ON TABLE gold_de_para_ra_2025 IS 'De/para do RA de 2025 (renumerado) para o aluno_id e o RA de 2022 a 2024, com método e confiança do vínculo.';
+COMMENT ON COLUMN gold_de_para_ra_2025.ra_2025 IS 'RA do aluno em 2025 (numeração nova; não equivale ao RA de 2022 a 2024).';
+COMMENT ON COLUMN gold_de_para_ra_2025.aluno_id IS 'Identificador anônimo do aluno, estável entre anos (RA em 2022 a 2024; em 2025 vinculado ao histórico por INDE, gênero e data de nascimento).';
+COMMENT ON COLUMN gold_de_para_ra_2025.ra_2022_2024 IS 'RA do aluno em 2022 a 2024 (estável nesses anos).';
+COMMENT ON COLUMN gold_de_para_ra_2025.metodo_vinculo IS 'Como o RA de 2025 foi ligado ao histórico: inde_nascimento, nascimento_genero_ingresso, novo_sem_historico ou novo_ingresso_anterior_sem_vinculo.';
+COMMENT ON COLUMN gold_de_para_ra_2025.confianca IS 'Confiança do vínculo: alta, media ou n/a.';

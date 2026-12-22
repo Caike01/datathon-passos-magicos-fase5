@@ -9,7 +9,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-from sqlite_env import build
+from sqlite_env import ROOT, build
 
 con, silver = build()
 
@@ -75,6 +75,19 @@ check("T6 gold_transicao_pedra total == pandas", tot == len(p), f"{tot} transiç
 k = q("select * from gold_kpis_ano")
 check("T7 gold_kpis_ano tem 4 anos", sorted(k.ano.tolist()) == [2022, 2023, 2024, 2025])
 print(k.round(2).to_string(index=False))
+
+# T8 - dimensão do aluno: 1 linha por aluno distinto, sem perder anos
+d = q("select * from gold_dim_aluno")
+check("T8 gold_dim_aluno: 1 linha por aluno e anos somam a prata",
+      len(d) == silver.aluno_id.nunique() and d.aluno_id.is_unique and d.anos_na_base.sum() == len(silver),
+      f"{len(d)} alunos")
+
+# T9 - de/para do RA de 2025 igual ao arquivo gerado pela preparação
+dp = q("select * from gold_de_para_ra_2025").sort_values("ra_2025").reset_index(drop=True)
+ref = pd.read_csv(ROOT / "data" / "derived" / "de_para_ra_2025.csv").sort_values("ra_2025").reset_index(drop=True)
+ok = len(dp) == len(ref) and (dp.aluno_id == ref.aluno_id).all() and (dp.ra_2022_2024.fillna("-") == ref.ra_2022_2024.fillna("-")).all()
+check("T9 gold_de_para_ra_2025 == de_para_ra_2025.csv", ok,
+      f"{len(dp)} RAs de 2025; {int(dp.ra_2022_2024.notna().sum())} ligados ao histórico")
 
 print("\nRESULTADO:", "TODOS OS TESTES PASSARAM" if not falhas else f"FALHAS: {falhas}")
 sys.exit(1 if falhas else 0)

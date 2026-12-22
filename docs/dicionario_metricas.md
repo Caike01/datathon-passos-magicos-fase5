@@ -8,7 +8,7 @@ Cada afirmação traz a origem: **[Doc]** = documento oficial "PEDE Pontos impor
 
 | Tabela / view | Granularidade | Uso |
 |---|---|---|
-| `silver_aluno_ano` | 1 linha por aluno em cada ano (4.092 linhas, 1.974 alunos distintos) | Base limpa e harmonizada; valores brutos preservados |
+| `silver_aluno_ano` | 1 linha por aluno em cada ano (4.091 linhas, 1.964 alunos distintos; revisão v2) | Base limpa e harmonizada; valores brutos preservados |
 | `gold_aluno_ano` | igual à prata, indicadores truncados em 10 | Fato principal do dashboard e do Genie |
 | `gold_kpis_ano_fase` | ano x fase (só grupo regular) | Médias dos indicadores, % em fase, % defasagem severa |
 | `gold_defasagem_ano_fase` | ano x fase x faixa de defasagem | Q1 (IAN) |
@@ -16,8 +16,10 @@ Cada afirmação traz a origem: **[Doc]** = documento oficial "PEDE Pontos impor
 | `gold_trajetoria` | aluno-ano com valores do ano anterior | Base de variações |
 | `gold_variacao_anual` | aluno-ano, só anos consecutivos, grupo regular | Q2, Q5, Q9, Q10 |
 | `gold_transicao_pedra` | ano x pedra anterior x pedra | Q10 |
+| `gold_dim_aluno` | 1 linha por aluno (1.964) | Dimensão do aluno: gênero, ano de nascimento, primeiro e último ano, RAs e vínculo de 2025 |
+| `gold_de_para_ra_2025` | 1 linha por RA de 2025 (1.061) | De/para do RA renumerado em 2025 para o `aluno_id` e o RA de 2022 a 2024, com método e confiança |
 
-Relacionamento: todas as views derivam de `silver_aluno_ano`; a chave do aluno é `aluno_id` (ver seção 5). Não há outras tabelas.
+Relacionamento: todas as views derivam de `silver_aluno_ano`; a chave do aluno é `aluno_id` (ver seção 5). O modelo é em estrela: `gold_aluno_ano` (fato) se liga a `gold_dim_aluno` (dimensão) por `aluno_id`; `gold_de_para_ra_2025` documenta o vínculo de 2025. Não há outras tabelas.
 
 ## 2. Indicadores (escala 0 a 10)
 
@@ -57,9 +59,9 @@ Em relação aos cortes 6/7/8, só 21 linhas divergem: 20 em 2022, com INDE até
 ## 5. Chave do aluno e vínculo entre anos
 
 - 2022 a 2024: `aluno_id` deriva do RA. [Dado] Validado: o INDE histórico do mesmo RA coincide entre abas (600/600, 690/690, 472/472).
-- 2025: o RA foi renumerado [Dado]. O vínculo é feito pelo INDE histórico da aba 2025 (coluna "INDE 24"; reserva: "INDE 23"), com mesmo gênero e desempate por ano de ingresso e pedra.
-  Resultado: 747 vinculados por INDE 2024, 2 por INDE 2023, 4 ambíguos (tratados como novos), 1 sem correspondência, 308 sem histórico (novos em 2025).
-  Validação cruzada: INDE 2023 da aba 2025 = INDE do aluno vinculado em 498/498; INDE 2022 em 329/329. Colunas `vinculo_tipo` e `vinculo_conf` indicam a origem.
+- 2025: o RA foi renumerado [Dado]. Revisão v2 (com as melhorias propostas pelo grupo): cada aluno de 2025 é ligado ao histórico pelo INDE histórico da aba 2025 ("INDE 22", "INDE 23", "INDE 24") com tolerância de 0,001, mesmo gênero e nenhum INDE conflitante; empates são desfeitos pela data de nascimento (aceitando dia e mês trocados, erro de conversão do Excel em 2023) e depois pelo ano de ingresso. Quem não tem INDE histórico e declara ingresso antes de 2025 é ligado por data de nascimento completa, gênero e ingresso, só com candidato único. Um aluno anterior não pode ser ligado a dois alunos de 2025.
+  Resultado: 753 ligados por INDE e data de nascimento (confiança alta), 5 por nascimento, gênero e ingresso (confiança média), 295 sem histórico (novos em 2025) e 8 com ingresso anterior a 2025 sem correspondência; nenhum caso ambíguo.
+  Validação cruzada: o INDE histórico da aba 2025 é igual ao INDE do aluno ligado em 753/753 (2024), 499/499 (2023) e 329/329 (2022). A data de nascimento é usada só em memória e não é gravada. Colunas `vinculo_tipo` e `vinculo_conf` e a view `gold_de_para_ra_2025` registram o método e a confiança.
 - `Ano ingresso` não é confiável como chave: [Dado] diverge entre abas para o mesmo aluno (59% a 74% de coincidência).
 
 ## 6. Fase e grupos comparáveis
@@ -80,7 +82,10 @@ Em relação aos cortes 6/7/8, só 21 linhas divergem: 20 em 2022, com INDE até
 | 63 linhas de 2023 sem nenhum indicador (todas do grupo Universitário) | Mantidas; `flag_sem_indicadores` |
 | Idade de 2023 (data do Excel) | Recuperada e confere com o ano de nascimento em 1.014/1.014 linhas |
 | `Ativo/Inativo` é sempre "Cursando" | Não há evasão explícita; ausência em ano seguinte não prova saída (RA de 2025 foi renumerado) |
-| `Atingiu PV` e `Indicado` | Só existem em 2022; não há rótulo explícito de ponto de virada nos outros anos |
+| `Atingiu PV`, `Indicado` e `Rec Psicologia` | Só existem em 2022; incorporados como `atingiu_pv`, `indicado` e `rec_psicologia` (nulos nos outros anos). Não há rótulo explícito de ponto de virada depois de 2022 |
+| Registro repetido no mesmo ano (2025: RA-536 é cópia de RA-325, só muda a turma) | Removido na prata (DQ20) |
+| Registros iguais sem avaliações (2024: RA-1644 e RA-1646, possivelmente gêmeos) | Mantidos; `flag_possivel_duplicata` (DQ21) |
+| Instituição de ensino com rótulos diferentes entre anos | `instituicao_tipo` (comparações) e `instituicao_detalhe` (categoria detalhada) |
 | Dados pessoais (nome, data de nascimento, escola, avaliadores) | Não entram na prata |
 
 ## 8. O que o Genie não deve responder com segurança

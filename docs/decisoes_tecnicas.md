@@ -1,17 +1,16 @@
 # Decisões técnicas
 
-Validadas com o grupo em 21/12/2026 ("recomendações ok").
+Validadas com o grupo em 21/12/2026 ("recomendações ok") e revisadas em 22/12/2026 com as melhorias propostas pelo grupo (ver `docs/revisao_tratamento_grupo.md`).
 
 | # | Decisão | Motivo (evidência) |
 |---|---|---|
 | D1 | Q10: analisar as **pedras como faixas de INDE** (trajetória entre pedras) e a evolução por fase (Alfa a 10), avisando que o enunciado do Datathon chama as pedras de "fases" | No documento PEDE, as fases vão de Alfa a 13 e Quartzo/Ágata/Ametista/Topázio classificam o INDE |
-| D2 | Chave do aluno: RA em 2022-2024; 2025 vinculado por INDE histórico, com confiança registrada | RA renumerado em 2025 (INDE 24 do mesmo RA coincide em 1 de 458); vínculo por INDE validado cruzadamente em 498/498 e 329/329 |
+| D2 (revisada) | Chave do aluno: RA em 2022-2024; em 2025, vínculo pelo INDE histórico com tolerância de 0,001, gênero e data de nascimento (aceitando dia e mês trocados); sem INDE histórico, por data de nascimento completa, gênero e ingresso, só com candidato único. Método e confiança ficam registrados | RA renumerado em 2025 (INDE 24 do mesmo RA coincide em 1 de 458). Revisão v2: 758 RAs de 2025 ligados (753 com confiança alta e 5 com média), nenhum ambíguo; validação cruzada do INDE histórico em 753/753, 499/499 e 329/329. A versão anterior falhava em valores de INDE na fronteira de arredondamento e deixava 4 casos ambíguos |
 | D3 | Pedra: usar a pedra gravada na base e os cortes observados 6/7/8, documentando a divergência com a Figura 3 | Cortes 6,2/7,4/8,5 do PDF reproduzem a pedra gravada em só 66% a 72% das linhas (28% a 34% divergem); os cortes 6/7/8 não têm sobreposição entre pedras em nenhum dos 4 anos |
 | D4 | `INCLUIR` vira nulo; > 10 truncado só na ouro; zeros sinalizados e mantidos | Bruto preservado e rastreável |
 | D5 | Casa Mágica, Universitário e Formado ficam fora das comparações por fase, mas entram nas contagens | Fórmula do INDE própria (Fase 11) e ausência de indicadores (universitários 2023) |
-| D6 | Dados brutos e tabelas por aluno não vão para o GitHub público; só código, SQL, documentação e agregados | Menores de idade; base tem data de nascimento, escola e, em 2025, nomes de avaliadores |
+| D6 | Dados brutos e tabelas por aluno não vão para o GitHub público; só código, SQL, documentação e agregados. A data de nascimento é usada apenas em memória, no vínculo de 2025, e não é gravada | Menores de idade; base tem data de nascimento, escola e, em 2025, nomes de avaliadores |
 | D7 | Usar `fase_equiv` (tabela de equivalência do documento PEDE) para comparar fases entre 2024 e 2025, mantendo 2025 destacado (`estrutura_fases` visível) | Aceita pelo grupo ("D7 ok", 21/12/2026). A análise da Q11 mostrou depois que a **defasagem** de 2025 não é comparável com a dos anos anteriores; por isso ela é tratada como alerta, não como tendência |
-
-## Achados que eram "a investigar" e foram resolvidos na análise
-- A defasagem severa de 0,3% (2024) para 7,2% (2025) reflete, em grande parte, a nova tabela de fases e de idade ideal de 2025 (Q11: fase efetiva +2,22 e fase ideal +2,78 para os mesmos alunos, contra cerca de +0,7 e +0,5 nos anos anteriores).
-- A queda do IDA médio (6,4 para 5,9) é consistente nos mesmos alunos em 2024 e 2025 (Q2); a causa não é separável com os dados.
+| D8 | Remover registros repetidos no mesmo ano (todos os campos iguais, exceto RA, fase, turma e nome) quando têm avaliações; iguais sem avaliações ficam e são sinalizados (`flag_possivel_duplicata`) | Em 2025, RA-536 é cópia de RA-325 (mesmas notas, avaliadores, escola e nascimento; só a turma muda). Em 2024, RA-1644 e RA-1646 são iguais, mas não têm avaliações e podem ser gêmeos |
+| D9 | Modelo em estrela na camada ouro: fato aluno-ano (`gold_aluno_ano`), dimensão do aluno (`gold_dim_aluno`) e de/para do RA de 2025 (`gold_de_para_ra_2025`), todos derivados da prata | Proposta do grupo; as views evitam carregar tabelas extras e mantêm uma única fonte |
+| D10 | Instituição de ensino em dois níveis: `instituicao_tipo` (pública, privada, concluiu EM/formado, não informado) para comparações e `instituicao_detalhe` (apadrinhamento, bolsa 100%, empresa parceira, Rede Decisão etc.) | Proposta do grupo. "Escola JP II" (2 registros de 2022) segue como privada, com a ressalva "inferido pelo nome" |

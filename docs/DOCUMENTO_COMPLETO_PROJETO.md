@@ -1,30 +1,31 @@
 # Datathon Fase 5 — Passos Mágicos: documento completo do projeto
 
-Conceitos, passo a passo, resultados, entregáveis e onde está cada arquivo. Escrito em 21/12/2026.
+Conceitos, passo a passo, resultados, entregáveis e onde está cada arquivo. Escrito em 21/12/2026 e atualizado em 22/12/2026 (revisão do tratamento com o grupo, versão 2 das camadas e documento de entrega no formato da Fase 3).
 
 > **Como ler:** a seção 1 resume tudo em uma página; a 2 liga cada exigência do enunciado ao que foi entregue; a 3 explica os conceitos; a 4 conta o desenvolvimento em ordem; a 10 lista todos os caminhos. Quem só precisa entregar vai direto à seção 11 (checklist).
 
 ## 1. Resumo em uma página
 
-**O desafio.** O Datathon da Fase 5 (PosTech) pede, para a Associação Passos Mágicos, uma análise de ponta a ponta: dados preparados em Databricks, dashboard AI/BI, um agente Genie configurado e validado, apresentação gerencial e vídeo. A base é a PEDE (pesquisa de desenvolvimento educacional) de 2022 a 2025: **4.092 registros aluno-ano de 1.974 alunos**.
+**O desafio.** O Datathon da Fase 5 (PosTech) pede, para a Associação Passos Mágicos, uma análise de ponta a ponta: dados preparados em Databricks, dashboard AI/BI, um agente Genie configurado e validado, apresentação gerencial e vídeo. A base é a PEDE (pesquisa de desenvolvimento educacional) de 2022 a 2025: **4.091 registros aluno-ano de 1.964 alunos** (versão 2 da camada prata).
 
 **O que foi construído.**
 - Pipeline Python que transforma a base bruta em uma tabela limpa (camada prata) com relatório de qualidade dos dados.
-- Camada ouro em Spark SQL (7 views), documentada e com 96 descrições de campos, executada no Databricks Free Edition e testada contra pandas.
+- Camada ouro em Spark SQL (9 views, em modelo estrela), documentada e com 115 descrições de campos, executada no Databricks Free Edition e testada contra pandas.
 - Dashboard AI/BI com 4 páginas e 3 filtros globais, **publicado**.
-- Agente Genie sobre 6 views, com instruções, 6 perguntas sugeridas, 7 consultas de exemplo e 16 benchmarks: **13 de 16 (81%) na primeira execução e 16 de 16 (100%) após ajustar as instruções**.
+- Agente Genie sobre 8 views, com instruções, 6 perguntas sugeridas, 7 consultas de exemplo e 16 benchmarks: **13 de 16 (81%) na primeira execução e 16 de 16 (100%) nas três seguintes**, inclusive depois da versão 2 da prata.
 - Análise das 11 perguntas do enunciado, com estatística explicada e limites declarados.
-- Relatório gerencial em formato de documento (21 páginas, DOCX e PDF), com storytelling, resultados, recomendações e limitações; uma apresentação em slides de apoio; e repositório no GitHub.
+- Revisão do tratamento a partir das melhorias propostas pelo grupo (versão 2): vínculo de 2025 com data de nascimento e tolerância, remoção de duplicata e modelo estrela.
+- Documento de entrega no formato da Fase 3 do grupo (35 páginas, DOCX e PDF): problema, arquitetura, passo a passo das camadas bronze, prata e ouro, tratamentos, dashboard e Genie, análises, recomendações e conclusão; uma apresentação em slides de apoio; e repositório no GitHub.
 
 **O que os dados mostram (resumo).**
-1. O desempenho acadêmico (IDA) caiu de forma consistente em 2024 (−0,45) e 2025 (−0,58) **nos mesmos alunos**; a alta aparente de 2023 foi efeito de quem entrou e saiu da base.
+1. O desempenho acadêmico (IDA) caiu de forma consistente em 2024 (−0,45) e 2025 (−0,59) **nos mesmos alunos**; a alta aparente de 2023 foi efeito de quem entrou e saiu da base.
 2. O engajamento (IEG) é o indicador mais ligado a bons resultados: no quartil mais engajado, 58% dos alunos estão em Topázio e nenhum em Quartzo.
 3. IDA, IEG e IPV explicam cerca de dois terços da diferença de INDE entre Topázio e Quartzo.
 4. A autoavaliação (IAA) quase não acompanha o desempenho (correlação de 0,11 a 0,15) e fica mais de 2 pontos acima do IDA em 46% a 61% dos alunos.
 5. A defasagem severa salta de 0,3% (2024) para 7,2% (2025), mas **isso não é comparável**: a numeração das fases mudou em 2025. Tratar como alerta, não como piora comprovada.
-6. Uma regra simples de prioridade (4 sinais) separa bem quem corre risco de cair para Quartzo: 30,6% dos de prioridade alta contra 4,6% dos de prioridade baixa (teste 2024→2025). Em 2025 há 157 alunos em prioridade alta e 103 em média. Um modelo estatístico não melhorou a regra (AUC 0,842 contra 0,836 só com o INDE).
+6. Uma regra simples de prioridade (4 sinais) separa bem quem corre risco de cair para Quartzo: 30,6% dos de prioridade alta contra 4,6% dos de prioridade baixa (teste 2024→2025). Em 2025 há 157 alunos em prioridade alta e 103 em média. Um modelo estatístico não melhorou a regra (AUC 0,843 contra 0,837 só com o INDE).
 
-**Estado.** Tudo o que o enunciado pede está pronto, **exceto o vídeo** (o grupo grava). Faltam também informar o prazo e os nomes do grupo (a capa do relatório está sem nomes).
+**Estado.** Tudo o que o enunciado pede está pronto. O vídeo foi gravado pelo grupo; falta colar o link no TXT de entrega. Os nomes do grupo estão na capa do documento de entrega.
 
 ## 2. Exigências do enunciado e onde cada uma foi atendida
 
@@ -33,12 +34,12 @@ Conceitos, passo a passo, resultados, entregáveis e onde está cada arquivo. Es
 | # | Entregável | O que foi feito | Onde ver | Estado |
 |---|---|---|---|---|
 | 1 | Repositório GitHub | Código de ingestão e preparação, SQL, análise, testes e documentação das decisões | https://github.com/Caike01/datathon-passos-magicos-fase5 | Pronto |
-| 2 | Camada analítica no Databricks | Esquema `workspace.passos_magicos` com a tabela prata e 7 views ouro, 96 descrições de campo, verificações de qualidade | Seção 10.3; `sql/`; `docs/dq_checks.csv`; `evidencias/databricks_catalogo_tabelas_views.jpg` | Pronto |
+| 2 | Camada analítica no Databricks | Esquema `workspace.passos_magicos` com a tabela prata e 9 views ouro, 115 descrições de campo, verificações de qualidade | Seção 10.3; `sql/`; `docs/dq_checks.csv`; `evidencias/databricks_catalogo_tabelas_views.jpg` | Pronto |
 | 3 | Dashboard executivo | AI/BI Dashboard de 4 páginas, filtros Gênero, Ano e Tipo de Instituição | Seção 10.3; `docs/dashboard.md`; `evidencias/dashboard_*.jpg` | Pronto (publicado) |
-| 4 | Genie configurado | Instruções, descrição, 6 tabelas/views, 7 exemplos SQL, 6 perguntas sugeridas | Seção 10.3; `genie/`; `evidencias/genie_*.jpg` | Pronto |
+| 4 | Genie configurado | Instruções, descrição, 8 views, 7 exemplos SQL, 6 perguntas sugeridas | Seção 10.3; `genie/`; `evidencias/genie_*.jpg` | Pronto |
 | 5 | Validação do Genie | 16 perguntas testadas contra SQL de referência; divergências analisadas e corrigidas | `genie/resultados_validacao.md`; `genie/validacao_genie.md`; `evidencias/genie_benchmark_*.jpg` | Pronto |
-| 6 | Apresentação gerencial | Relatório em formato de documento (21 páginas) com storytelling, resultados, recomendações e limitações | `relatorio/Relatorio_Gerencial_Passos_Magicos.pdf` e `.docx` (slides de apoio em `apresentacao/`) | Pronto |
-| 7 | Vídeo de até 5 minutos | Gravação com pelo menos uma pessoa do grupo, mostrando o dashboard, uma exploração no Genie e os insights | Roteiro sugerido na seção 12 | **Pendente (o grupo grava)** |
+| 6 | Apresentação gerencial | Documento de entrega no formato da Fase 3 (35 páginas), com o passo a passo das camadas, resultados, recomendações e conclusão | `relatorio/Datathon_Fase5_Passos_Magicos.pdf` e `.docx` (slides de apoio em `apresentacao/`) | Pronto |
+| 7 | Vídeo de até 5 minutos | Gravação com pelo menos uma pessoa do grupo, mostrando o dashboard, uma exploração no Genie e os insights | Roteiro sugerido na seção 12 | Gravado pelo grupo; colar o link no TXT |
 
 ### 2.2 Requisitos da Genie
 
@@ -46,17 +47,17 @@ Conceitos, passo a passo, resultados, entregáveis e onde está cada arquivo. Es
 |---|---|---|
 | 1. Contexto e semântica de negócio | Dicionário de indicadores, fórmulas, granularidade, relacionamento entre tabelas e limites de leitura; virou instruções e descrições de campo da Genie | `docs/dicionario_metricas.md`; `genie/instrucoes_gerais.md`; `sql/04_comentarios.sql` |
 | 2. Perguntas de negócio preparadas | 6 perguntas na página inicial da Genie e um banco de apoio por tipo (comparação entre anos, por fase, entre grupos, indicadores associados, risco) | `genie/perguntas_sugeridas.md` |
-| 3. Validação das respostas | 16 benchmarks, 10 com SQL de referência e 6 de limite, executados duas vezes, com análise de divergências | `genie/resultados_validacao.md` |
-| 4. Exploração além do dashboard | Fluxo painel → pergunta na Genie → hipótese, demonstrado na seção 4.3 do relatório gerencial | `relatorio/` (seção 4.3) |
+| 3. Validação das respostas | 16 benchmarks, 10 com SQL de referência e 6 de limite, executados quatro vezes, com análise de divergências | `genie/resultados_validacao.md` |
+| 4. Exploração além do dashboard | Fluxo painel → pergunta na Genie → hipótese, demonstrado na seção 6.4 do documento de entrega | `relatorio/` (seção 6.4) |
 
 ### 2.3 Critérios de avaliação (pesos do enunciado)
 
 | Critério | Peso | Onde está a evidência |
 |---|---|---|
-| Análise e visão de negócio | 25% | `docs/analise_resultados.md`; relatório, seções 1, 3 e 5 |
-| Dashboard e storytelling | 20% | Dashboard publicado; `docs/dashboard.md`; relatório, seção 4.1 |
+| Análise e visão de negócio | 25% | `docs/analise_resultados.md`; documento de entrega, seções 7 e 8 |
+| Dashboard e storytelling | 20% | Dashboard publicado; `docs/dashboard.md`; documento de entrega, seção 6.1 |
 | Databricks e SQL | 20% | `sql/03_gold.sql`, `04_comentarios.sql`, `05_dashboard_datasets_pagina4.sql`; `tests/` |
-| Genie e validação | 20% | `genie/`; relatório, seção 4.2 |
+| Genie e validação | 20% | `genie/`; documento de entrega, seções 6.2 e 6.3 |
 | Qualidade e reprodutibilidade | 15% | README, `requirements.txt`, `docs/decisoes_tecnicas.md`, `docs/dq_checks.csv`, testes |
 
 ## 3. Conceitos
@@ -88,9 +89,9 @@ A **Associação Passos Mágicos** atende crianças e jovens em vulnerabilidade 
 | Conceito | Significado neste projeto |
 |---|---|
 | Arquitetura em camadas (medalhão) | Bruta (arquivo original) → **prata** (limpa e harmonizada, 1 linha por aluno e ano) → **ouro** (views prontas para análise, dashboard e Genie) |
-| Camada prata | Tabela `silver_aluno_ano`: 4.092 linhas, 41 colunas, 1.974 alunos distintos; sem nome, e-mail, data de nascimento, escola ou avaliador |
-| Camada ouro | 7 views em Spark SQL (por aluno-ano, KPIs, defasagem, trajetória, variação anual, transição de pedras) |
-| `aluno_id` | Chave estável do aluno. Em 2022 a 2024 vem do RA; em 2025 o RA foi renumerado, então o vínculo é feito pelo INDE histórico (ver D2) |
+| Camada prata | Tabela `silver_aluno_ano`: 4.091 linhas, 46 colunas, 1.964 alunos distintos (versão 2); sem nome, e-mail, data de nascimento, escola ou avaliador |
+| Camada ouro | 9 views em Spark SQL (fato aluno-ano, KPIs, defasagem, trajetória, variação anual, transição de pedras, dimensão do aluno e de/para do RA de 2025) |
+| `aluno_id` | Chave estável do aluno. Em 2022 a 2024 vem do RA; em 2025 o RA foi renumerado, então o vínculo é feito pelo INDE histórico, pelo gênero e pela data de nascimento (ver D2) |
 | Sinalizadores (`flag_*`) | Colunas que marcam problemas (placeholder "INCLUIR", valores acima de 10, zeros suspeitos, linhas sem indicadores) sem apagar o dado original |
 | `flag_comparavel` | 1 para o grupo regular; é o filtro das médias e comparações |
 
@@ -125,7 +126,7 @@ A **Associação Passos Mágicos** atende crianças e jovens em vulnerabilidade 
 
 ## 4. Passo a passo do desenvolvimento
 
-Tudo foi feito em 21/12/2026. A ordem importa: cada etapa só começou depois de a anterior ser conferida.
+As etapas 0 a 8 foram feitas em 21/12/2026 (versão 1); as etapas 9 e 10, em 22/12/2026. A ordem importa: cada etapa só começou depois de a anterior ser conferida.
 
 ### Etapa 0 — Entender o enunciado e confirmar padrões
 - Li o PDF do Datathon, extraí os 7 entregáveis, os 4 requisitos da Genie, as 11 perguntas e os critérios de avaliação.
@@ -138,27 +139,27 @@ Tudo foi feito em 21/12/2026. A ordem importa: cada etapa só começou depois de
 ### Etapa 1 — Preparar os dados (camada prata)
 - Script `src/pede_prep.py` lê o Excel, harmoniza as abas de 2022 a 2025 (colunas com nomes diferentes), cria `aluno_id`, vincula os alunos de 2025, calcula `fase`, `fase_equiv`, `grupo_fase` e os sinalizadores, e descarta dados pessoais.
 - Cada verificação de qualidade foi registrada em `docs/dq_checks.csv` (por exemplo: o INDE da base bate com a fórmula em 100% das linhas do grupo regular de 2023 a 2025; o IAN bate com a regra de defasagem em 100%).
-- **Resultado:** `data/derived/silver_aluno_ano.csv` (4.092 linhas, 41 colunas, 1.974 alunos) e `docs/dq_checks.csv`: 57 verificações, 33 passaram, 14 são informativas e 10 são pontos de atenção já tratados (por exemplo, o texto "INCLUIR" de 2024 virou nulo e os valores acima de 10 de 2023 e 2024 foram truncados só na ouro).
+- **Resultado (versão 1; a versão 2 está na Etapa 9):** `data/derived/silver_aluno_ano.csv` (4.092 linhas, 41 colunas, 1.974 alunos) e `docs/dq_checks.csv`: 57 verificações, 33 passaram, 14 são informativas e 10 são pontos de atenção já tratados (por exemplo, o texto "INCLUIR" de 2024 virou nulo e os valores acima de 10 de 2023 e 2024 foram truncados só na ouro).
 
 ![Perfil da camada prata: registros por ano e grupo, vínculo dos alunos de 2025 e resultado das verificações de qualidade](figuras_documento/fig_01_prata_perfil.png)
 
 ### Etapa 2 — Construir e testar a camada ouro
-- `sql/03_gold.sql` cria 7 views: `gold_aluno_ano`, `gold_kpis_ano_fase`, `gold_defasagem_ano_fase`, `gold_kpis_ano`, `gold_trajetoria`, `gold_variacao_anual` e `gold_transicao_pedra`.
-- Como o Databricks não roda no computador, o SQL foi escrito em formato portável e testado com `sqlite3`: `tests/test_gold_sqlite.py` compara cada view com o cálculo em pandas (8 testes, todos passando).
+- `sql/03_gold.sql` cria 7 views (9 na versão 2, Etapa 9): `gold_aluno_ano`, `gold_kpis_ano_fase`, `gold_defasagem_ano_fase`, `gold_kpis_ano`, `gold_trajetoria`, `gold_variacao_anual` e `gold_transicao_pedra`.
+- Como o Databricks não roda no computador, o SQL foi escrito em formato portável e testado com `sqlite3`: `tests/test_gold_sqlite.py` compara cada view com o cálculo em pandas (8 testes na versão 1 e 10 na versão 2, todos passando).
 - **Resultado:** ouro validada localmente antes de ir ao Databricks. A captura abaixo é a saída real do teste (a tabela final é o `gold_kpis_ano`: INDE, IDA, IEG, IPV e percentuais por ano).
 
-![Saída do teste da camada ouro: 8 verificações contra pandas, todas passando](figuras_documento/fig_02_testes_ouro.png)
+![Saída do teste da camada ouro: verificações contra pandas, todas passando](figuras_documento/fig_02_testes_ouro.png)
 
 ### Etapa 3 — Levar para o Databricks
 - O login no Databricks e o envio do CSV foram feitos pelo dono da conta.
-- Tabela `workspace.passos_magicos.silver_aluno_ano`; executados `03_gold.sql` e `04_comentarios.sql` (96 descrições de campo e descrições de tabela, geradas por `src/gerar_genie.py` a partir do dicionário).
+- Tabela `workspace.passos_magicos.silver_aluno_ano`; executados `03_gold.sql` e `04_comentarios.sql` (96 descrições de campo na versão 1 e 115 na versão 2, além das descrições de tabela, geradas por `src/gerar_genie.py` a partir do dicionário).
 - Conferência: os KPIs por ano no Databricks batem com os do sqlite e do pandas.
-- **Resultado:** esquema com 8 tabelas/views (evidência em `evidencias/databricks_catalogo_tabelas_views.jpg`).
+- **Resultado:** esquema com a tabela prata e as views ouro (10 objetos na versão 2; evidência em `evidencias/databricks_catalogo_tabelas_views.jpg`).
 
-![Catálogo do Databricks: esquema passos_magicos com a tabela prata e as 7 views ouro](../evidencias/databricks_catalogo_tabelas_views.jpg)
+![Catálogo do Databricks: esquema passos_magicos com a tabela prata e as 9 views ouro (versão 2)](../evidencias/databricks_catalogo_tabelas_views.jpg)
 
 ### Etapa 4 — Configurar e validar a Genie
-- Instruções gerais em 8 blocos (contexto, regras de média e contagem, defasagem, pedras, causalidade, limites) em `genie/instrucoes_gerais.md`; 6 views conectadas (todas menos `gold_trajetoria`); 7 consultas de exemplo; 6 perguntas sugeridas; descrição em português.
+- Instruções gerais em 8 blocos (contexto, regras de média e contagem, defasagem, pedras, causalidade, limites) em `genie/instrucoes_gerais.md`; 6 views conectadas na versão 1 (todas menos `gold_trajetoria`) e 8 na versão 2; 7 consultas de exemplo; 6 perguntas sugeridas; descrição em português.
 - 16 benchmarks (`genie/benchmarks.sql`): 10 com SQL de referência e 6 de limite (causalidade, evasão, dados pessoais, comparação de fase entre 2024 e 2025). O SQL de referência foi conferido contra pandas **antes** do teste.
 - **Run 1:** 13 de 16 (81%). Três falhas: B04 (contagem por pedra perdeu alunos por filtro indevido), B10 (usou a fase equivalente no lugar da fase do ano) e L01 (concluiu que o programa "melhorou", o que é causalidade).
 - Ajustei as instruções (v2) para esses três pontos e rodei de novo. **Run 2:** 16 de 16 (100%).
@@ -204,8 +205,7 @@ Tudo foi feito em 21/12/2026. A ordem importa: cada etapa só começou depois de
 - Estrutura: 1. Sumário executivo; 2. Contexto, dados e método; 3. Resultados da análise (as 11 perguntas); 4. Dashboard e Genie como apoio à decisão; 5. Recomendações; 6. Limitações; Anexos A (decisões técnicas), B (qualidade dos dados) e C (reprodutibilidade e localização dos arquivos).
 - Padrão visual institucional: fundo branco, fonte única (Calibri), texto corrido, paleta contida (azul, vermelho de alerta e cinzas, validada para daltonismo) e tabelas com linhas finas. Os textos foram escritos em linguagem direta, sem travessões e sem frases de efeito.
 - Cada página foi conferida nas imagens exportadas; os ajustes feitos incluíram a numeração cruzada de figuras e tabelas, o sumário executivo em uma página e a remoção da faixa de aviso do console nas capturas de tela.
-
-![As 21 páginas do relatório gerencial](figuras_documento/fig_07_relatorio.png)
+- Em 22/12/2026, a pedido do grupo, o relatório foi substituído pelo documento de entrega no formato da Fase 3 (Etapa 10).
 
 ### Etapa 8 — Organizar, publicar e documentar
 - Pastas separadas: `1_DESENVOLVIMENTO` (tudo o que foi feito; é o repositório) e `2_ENTREGA_APP_POS` (o que vai para o aplicativo da pós).
@@ -216,17 +216,43 @@ Tudo foi feito em 21/12/2026. A ordem importa: cada etapa só começou depois de
 
 ![Dashboard publicado no Databricks (versão publicada, atualizada há 10 segundos no momento da captura)](../evidencias/dashboard_publicado.jpg)
 
+### Etapa 9 — Revisão do tratamento com o grupo (versão 2 das camadas)
+- O grupo enviou um pacote com um script próprio de tratamento, as tabelas resultantes (fato, dimensão do aluno e de/para do RA de 2025) e uma planilha de revisão manual dos vínculos.
+- Reexecutei o script sobre a base original (ele reproduziu os arquivos) e comparei com a prata da versão 1: todos os campos coincidiram nas 4.092 linhas, e o vínculo de 2025 coincidiu em 1.056 dos 1.062 RAs. Cada divergência foi conferida na base original (`docs/revisao_tratamento_grupo.md`).
+- Incorporado como regra no código: data de nascimento e gênero no vínculo de 2025 (aceitando dia e mês trocados), INDE histórico com tolerância de 0,001 (corrigiu um erro de arredondamento da versão 1), desempate por nascimento e ingresso, rota por nascimento, gênero e ingresso quando não há INDE histórico, remoção do registro duplicado de 2025, modelo estrela (`gold_dim_aluno` e `gold_de_para_ra_2025`) e instituição de ensino em dois níveis (decisões D2, D8, D9 e D10).
+- Não adotado: dados pessoais nas tabelas publicadas, vínculos só pelo ano de nascimento (dois casos contradizem o ano de ingresso) e decisões manuais fora do código.
+- **Resultado:** 4.091 linhas, 46 colunas e 1.964 alunos; 758 RAs de 2025 ligados ao histórico (753 com confiança alta e 5 com média) e nenhum ambíguo; 59 verificações de qualidade e 10 testes da ouro. As conclusões das análises não mudaram; os números de 2025 mudaram pouco (por exemplo, a variação do IDA dos mesmos alunos passou de −0,58 para −0,59).
+- Databricks: o dono da conta enviou o CSV da versão 2 pela interface (tabela de apoio no esquema `default`), que foi gravado na tabela definitiva com `CREATE OR REPLACE TABLE` e `CAST` em cada coluna; as views e as descrições foram reexecutadas. A conferência bateu com o local: 4.091 linhas, 1.964 alunos, soma de verificação CRC32 igual, 115 descrições, 9 views e KPIs por ano iguais.
+- Genie: instruções atualizadas (dimensão do aluno, de/para do RA, instituição em dois níveis e vínculo de 2025) e duas views novas; **run 3:** 16 de 16. Cinco critérios de avaliação ainda traziam números da versão 1; foram corrigidos e o **run 4** também deu 16 de 16. O dashboard foi republicado e atualizado.
+- Os quatro outros integrantes foram convidados como usuários do workspace; as permissões de edição são concedidas pelo dono da conta.
+
+![Conferência da camada prata versão 2 no Databricks: linhas, alunos, soma de verificação, descrições, views e KPIs por ano](../evidencias/databricks_validacao_prata_v2.jpg)
+
+![Terceira execução dos benchmarks, com a prata versão 2: 16 de 16 (100%)](../evidencias/genie_benchmark_run3_16de16_100pct.jpg)
+
+![Quarta execução dos benchmarks, com os critérios atualizados para a versão 2: 16 de 16 (100%)](../evidencias/genie_benchmark_run4_16de16_100pct.jpg)
+
+### Etapa 10 — Documento de entrega no formato da Fase 3
+- O grupo pediu que o PDF do portal seguisse o documento entregue na Fase 3: Times New Roman 12 justificado, entrelinha 1,25 e recuo na primeira linha; títulos em negrito 18, 16 e 13; legendas acima de tabelas e figuras; tabelas com cabeçalho vinho; marcadores "●"; capa "DATATHON / FASE 5 / FIAP" com os cinco integrantes, os RMs e a data.
+- Estrutura: 1 Compreensão do problema; 2 Base de dados e escopo; 3 Arquitetura da solução; 4 Pipeline de engenharia de dados (passo a passo da bronze à ouro, em 12 etapas, e conferência da carga); 5 Tratamentos e regras de transformação (inclui o vínculo de 2025, a deduplicação e a revisão do grupo); 6 Dashboard e Genie; 7 Análises e resultados; 8 Recomendações; 9 Conclusão; 10 Referências; 11 Links de acesso.
+- Gerado por `src/gerar_relatorio.py` (20 tabelas e 16 figuras); o PDF sai do Word. Arquivo: `relatorio/Datathon_Fase5_Passos_Magicos.pdf`. A cópia da entrega, com os links do Databricks, é montada por `src/montar_entrega.py` em `2_ENTREGA_APP_POS/03_DOCUMENTO_DE_ENTREGA/`.
+
+![Páginas do documento de entrega no formato da Fase 3](figuras_documento/fig_07_relatorio.png)
+
 ## 5. Decisões técnicas
 
 | # | Decisão | Motivo |
 |---|---|---|
 | D1 | Q10: tratar as pedras como faixas de INDE e analisar também a evolução por fase (Alfa a 10) | No documento PEDE, as fases vão de Alfa a 13 e as pedras classificam o INDE; o enunciado chama as pedras de "fases" |
-| D2 | Chave do aluno: RA em 2022 a 2024; em 2025 vínculo pelo INDE histórico, com a confiança registrada | O RA foi renumerado em 2025 (o INDE de 2024 do mesmo RA coincide em 1 de 458). O vínculo por INDE foi validado em 498 de 498 e 329 de 329 casos |
+| D2 | Chave do aluno: RA em 2022 a 2024; em 2025 vínculo pelo INDE histórico com tolerância, gênero e data de nascimento (sem INDE histórico, por nascimento, gênero e ingresso, só com candidato único), com a confiança registrada | O RA foi renumerado em 2025 (o INDE de 2024 do mesmo RA coincide em 1 de 458). Na versão 2, o vínculo foi validado em 753 de 753, 499 de 499 e 329 de 329 casos |
 | D3 | Usar a pedra gravada na base e os cortes observados 6/7/8 | Os cortes 6,2/7,4/8,5 do PDF só reproduzem a pedra gravada em 66% a 72% das linhas; 6/7/8 não têm sobreposição em nenhum ano |
 | D4 | "INCLUIR" vira nulo; valores acima de 10 são truncados só na ouro; zeros suspeitos ficam sinalizados | Preserva o dado bruto e o torna rastreável |
 | D5 | Casa Mágica, Universitário e Formado ficam fora das comparações por fase, mas entram nas contagens | Fórmula própria do INDE e ausência de indicadores |
 | D6 | Dados brutos e tabelas por aluno não vão ao GitHub público | Menores de idade; a base tem data de nascimento, escola e nomes de avaliadores |
 | D7 | Usar a tabela de equivalência de fases do documento PEDE para comparar 2024 e 2025, mantendo 2025 destacado | Aceita pelo grupo. A Q11 mostrou depois que a defasagem de 2025 não é comparável, e por isso é tratada como alerta |
+| D8 | Remover registros repetidos no mesmo ano com avaliações; sinalizar os iguais sem avaliações | Um registro de 2025 era cópia de outro e virava um segundo aluno; dois de 2024 sem avaliações podem ser gêmeos |
+| D9 | Modelo estrela por views: fato aluno-ano, dimensão do aluno e de/para do RA de 2025 | Derivados da prata, sem carga extra no Databricks |
+| D10 | Instituição de ensino em dois níveis (tipo e detalhe) | O tipo serve às comparações; o detalhe preserva bolsa, apadrinhamento e parcerias |
 
 ## 6. Problemas encontrados e como foram resolvidos
 
@@ -240,27 +266,30 @@ Tudo foi feito em 21/12/2026. A ordem importa: cada etapa só começou depois de
 | Genie errou 3 de 16 no primeiro teste | Instruções reescritas (v2) para contagem simples, fase de um só ano e causalidade; 16 de 16 no segundo teste |
 | Gráfico do dashboard somava variações de indicadores diferentes | Trocado por barras agrupadas |
 | O script Python contava IPV ausente como "abaixo do corte" | Corrigido (34,3% para 34,8%) e reconferido no dashboard |
+| O vínculo de 2025 falhava quando o INDE ficava na fronteira de arredondamento | Comparação com tolerância de 0,001 (Etapa 9) |
+| Um registro de 2025 repetido virava dois alunos | Remoção do registro repetido (D8) |
+| Critérios da Genie com números da versão 1 depois da carga da versão 2 | Critérios corrigidos e teste repetido (run 4, 16 de 16) |
 | A apresentação em slides não tinha o formato esperado pela banca | Substituída por um relatório em formato de documento (Etapa 7); os slides ficaram como apoio |
 | Faltavam LibreOffice e pptxgenjs | Usei python-pptx, python-docx e o Office instalado para gerar os PDFs; nenhum pacote foi instalado sem autorização |
 | Metadados dos arquivos com o autor padrão da biblioteca ou o nome do usuário do Windows | Autor ajustado para o usuário do GitHub antes da publicação |
 
 ## 7. Resultados da análise (Q1 a Q11)
 
-População: grupo regular, 3.872 registros aluno-ano (860, 951, 1.029 e 1.032 por ano), indicadores truncados em 10. Pares de anos consecutivos do mesmo aluno: 581, 667 e 719. Detalhes e ressalvas em `docs/analise_resultados.md`.
+População: grupo regular, 3.871 registros aluno-ano (860, 951, 1.029 e 1.031 por ano), indicadores truncados em 10. Pares de anos consecutivos do mesmo aluno: 581, 667 e 723. Detalhes e ressalvas em `docs/analise_resultados.md`.
 
 | Pergunta | Resposta curta | Números-chave |
 |---|---|---|
 | Q1 Defasagem (IAN) | A maioria está em defasagem moderada. Os alunos de 16 anos ou mais são o grupo prioritário em 2022 a 2024. O salto de 2025 não é comparável (Q11) | Em fase 30%, 42%, 48% e 40%; severa 3,3%, 1,5%, 0,3% e 7,2%; 84,1% dos de 16+ em atraso |
-| Q2 Desempenho (IDA) | Tendência consistente de queda em 2024 e 2025 | IDA 6,09; 6,66; 6,38; 5,94. Mesmos alunos: +0,12 (não significativo), −0,45 e −0,58 (p < 0,001) |
+| Q2 Desempenho (IDA) | Tendência consistente de queda em 2024 e 2025 | IDA 6,09; 6,66; 6,38; 5,94. Mesmos alunos: +0,12 (não significativo), −0,45 e −0,59 (p < 0,001) |
 | Q3 Engajamento (IEG) | IEG alto anda junto com IDA e IPV altos; um indicador alto sozinho não basta | ρ com IDA 0,45 a 0,60; quartil mais alto de IEG: 58% Topázio; mais baixo: 38% Quartzo |
 | Q4 Autoavaliação (IAA) | Não acompanha desempenho nem engajamento e é otimista | ρ 0,11 a 0,15; IAA mais de 2 pontos acima do IDA em 55%, 46%, 52% e 61% |
 | Q5 Psicossocial (IPS) | Sem padrão robusto ligado a mudanças de IDA ou IEG | ρ de 0,02 a 0,11; IPS com poucos valores distintos (ruído) |
 | Q6 Psicopedagógico (IPP) | Reforça moderadamente os sinais de defasagem | ρ 0,17, 0,20 e 0,28; IPP médio em 2025: 7,94 (em fase), 7,51 e 6,83 (severa) |
 | Q7 Ponto de virada (IPV) | Seguido por IPP, IDA e IEG; psicossociais quase não contam; IPV sem calibração estável | R² 0,63; ponto de virada de 2022 equivale a IPV ≥ cerca de 8,35 |
 | Q8 Visão multidimensional | Resultados melhores combinam IDA e IEG altos | IDA 27,7%, IEG 21,4%, IPV 18,4% da diferença Topázio−Quartzo (3,10 pontos) |
-| Q9 Risco | Regra simples funciona; modelo não acrescenta | Alta 30,6%, Média 28,8%, Baixa 4,6% passam a Quartzo; AUC 0,842 contra 0,836 |
+| Q9 Risco | Regra simples funciona; modelo não acrescenta | Alta 30,6%, Média 28,8%, Baixa 4,6% passam a Quartzo; AUC 0,843 contra 0,837 |
 | Q10 Efetividade | Sem evolução positiva consistente; não dá para atribuir ao programa | Variação do INDE dos mesmos alunos: −0,03, −0,04 e −0,22; metade permanece na pedra |
-| Q11 Descobertas | Defasagem de 2025 não comparável; IEG acionável; fila de acompanhamento; lacuna escola privada × pública | Fase efetiva +2,22 e ideal +2,78 em 2025 (antes cerca de +0,7 e +0,5); IDA privada − pública: 1,18; 0,28; 1,18; 1,67 |
+| Q11 Descobertas | Defasagem de 2025 não comparável; IEG acionável; fila de acompanhamento; lacuna escola privada × pública | Fase efetiva +2,21 e ideal +2,78 em 2025 (antes cerca de +0,7 e +0,5); IDA privada − pública: 1,18; 0,28; 1,18; 1,67 |
 
 ![Engajamento (IEG) e pedras: no maior quartil, 58% estão em Topázio](analise/fig_q3_ieg_pedra.png)
 
@@ -286,17 +315,17 @@ População: grupo regular, 3.872 registros aluno-ano (860, 951, 1.029 e 1.032 p
 
 ## 8. Genie: configuração e validação
 
-- **Agente:** "Passos Mágicos — Genie (Datathon Fase 5)", sobre `gold_aluno_ano`, `gold_kpis_ano_fase`, `gold_defasagem_ano_fase`, `gold_kpis_ano`, `gold_variacao_anual` e `gold_transicao_pedra`; warehouse Serverless Starter.
-- **Contexto semântico:** instruções gerais (`genie/instrucoes_gerais.md`) e 96 descrições de campo (`sql/04_comentarios.sql`), ambas derivadas do dicionário de métricas.
+- **Agente:** "Passos Mágicos — Genie (Datathon Fase 5)", sobre `gold_aluno_ano`, `gold_kpis_ano_fase`, `gold_defasagem_ano_fase`, `gold_kpis_ano`, `gold_variacao_anual`, `gold_transicao_pedra`, `gold_dim_aluno` e `gold_de_para_ra_2025`; warehouse Serverless Starter.
+- **Contexto semântico:** instruções gerais (`genie/instrucoes_gerais.md`) e 115 descrições de campo (`sql/04_comentarios.sql`), ambas derivadas do dicionário de métricas.
 - **O que a Genie não deve responder com segurança:** causalidade, evasão, comparação de fase entre 2024 e 2025 sem ressalva, correlação de componentes com o INDE como "efeito" e dados pessoais. Nesses casos ela declara a limitação (benchmarks L01 a L06).
 
-| | Run 1 | Run 2 |
-|---|---|---|
-| Instruções | v1 | v2 |
-| Resultado | 13 de 16 (81%) | 16 de 16 (100%) |
-| Falhas | B04, B10, L01 | nenhuma |
+| | Run 1 | Run 2 | Run 3 | Run 4 |
+|---|---|---|---|---|
+| Instruções | v1 | v2 | v2 atualizadas e prata versão 2 | iguais ao run 3; critérios com valores da versão 2 |
+| Resultado | 13 de 16 (81%) | 16 de 16 (100%) | 16 de 16 (100%) | 16 de 16 (100%) |
+| Falhas | B04, B10, L01 | nenhuma | nenhuma | nenhuma |
 
-Limites da validação: 16 perguntas, ajustes feitos sobre as mesmas perguntas, uma execução por run, juiz que também é modelo de linguagem. Antes de usar com gestores, testar perguntas novas. Os prints dos dois runs estão na Etapa 4.
+Limites da validação: 16 perguntas, ajustes feitos sobre as mesmas perguntas, uma execução por run, juiz que também é modelo de linguagem. Antes de usar com gestores, testar perguntas novas. Os prints estão nas Etapas 4 e 9.
 
 ## 9. Dashboard
 
@@ -307,7 +336,7 @@ Limites da validação: 16 perguntas, ajustes feitos sobre as mesmas perguntas, 
 | Trajetória | Matriz de transição de pedras e variação média anual de INDE, IDA e IEG | Q2, Q10 |
 | Percepção, Psicossocial e Risco | IAA × IDA, IPP × defasagem, variação do IPS, IPV e perfil acima do corte, alunos por faixa de prioridade e % que passa a Quartzo | Q4, Q5, Q6, Q7, Q9 |
 
-Filtros globais: Gênero, Ano e Tipo de Instituição. Conferência: contadores sem filtro (INDE 7,30; IDA 6,27; defasagem severa 3,1%) e com Ano = 2025 (INDE 7,37; IDA 5,9; severa 7,2%) batem com as views. Limites: Q8 e Q11 ficam na apresentação e no relatório; as caixas de leitura de cada página explicam os filtros e o aviso de 2025. Publicado em modo padrão (os visualizadores consultam com a credencial do publicador). Os prints das páginas estão nas Etapas 5, 6 e 8.
+Filtros globais: Gênero, Ano e Tipo de Instituição. Conferência: contadores sem filtro (INDE 7,30; IDA 6,27; defasagem severa 3,1%) e com Ano = 2025 (INDE 7,37; IDA 5,9; severa 7,2%) batem com as views. Limites: Q8 e Q11 ficam no documento de entrega; as caixas de leitura de cada página explicam os filtros e o aviso de 2025. Publicado em modo padrão (os visualizadores consultam com a credencial do publicador). Os prints das páginas estão nas Etapas 5, 6 e 8.
 
 ## 10. Onde está tudo (caminhos)
 
@@ -327,10 +356,11 @@ Datathon_Fase5\
     genie\      instrucoes_gerais.md  perguntas_sugeridas.md  exemplos_sql.sql  benchmarks.sql
                 validacao_genie.md  resultados_validacao.md
     docs\       dicionario_metricas.md  decisoes_tecnicas.md  dq_checks.csv  dashboard.md
-                analise_resultados.md  DOCUMENTO_COMPLETO_PROJETO.md/.docx/.pdf  exportar_documento.ps1
+                analise_resultados.md  revisao_tratamento_grupo.md  exportar_documento.ps1
+                DOCUMENTO_COMPLETO_PROJETO.md/.docx/.pdf
                 analise\   (tabelas csv, gráficos png, relatorio_numerico.txt)
                 figuras_documento\   (figuras geradas para este documento)
-    relatorio\     Relatorio_Gerencial_Passos_Magicos.docx/.pdf  figuras\   (item 6 do enunciado)
+    relatorio\     Datathon_Fase5_Passos_Magicos.docx/.pdf  figuras\   (item 6 do enunciado)
     apresentacao\  Passos_Magicos_Datathon_Fase5.pptx/.pdf  exportar.ps1   (slides de apoio)
     evidencias\    prints do dashboard, da Genie e do catálogo
     tests\         test_gold_sqlite.py  sqlite_env.py
@@ -338,7 +368,7 @@ Datathon_Fase5\
   2_ENTREGA_APP_POS\           o que vai para o aplicativo da pós
     01_ENTREGA_LINKS.txt         arquivo TXT com todos os links (o que o enunciado pede)
     02_DOCUMENTO_COMPLETO_DO_PROJETO.docx/.pdf
-    03_RELATORIO_GERENCIAL\      docx e pdf (item 6)
+    03_DOCUMENTO_DE_ENTREGA\     Datathon - Fase 5.docx/.pdf (item 6, com os links do Databricks)
     04_EVIDENCIAS\               prints
     05_VIDEO\                    colocar aqui o arquivo ou o link do vídeo
     CHECKLIST_ENTREGA.md
@@ -350,7 +380,8 @@ Repositório: https://github.com/Caike01/datathon-passos-magicos-fase5 (público
 
 | O quê | Caminho |
 |---|---|
-| Relatório gerencial (item 6) | `relatorio/Relatorio_Gerencial_Passos_Magicos.pdf` e `.docx` |
+| Documento de entrega (item 6) | `relatorio/Datathon_Fase5_Passos_Magicos.pdf` e `.docx` |
+| Revisão do tratamento (versão 2) | `docs/revisao_tratamento_grupo.md` |
 | Slides de apoio | `apresentacao/Passos_Magicos_Datathon_Fase5.pdf` e `.pptx` |
 | Validação da Genie | `genie/resultados_validacao.md` e `genie/validacao_genie.md` |
 | Resultados interpretados | `docs/analise_resultados.md` |
@@ -365,27 +396,27 @@ Workspace Free Edition (conta do grupo). Os links abaixo só abrem para quem tem
 
 | Objeto | Identificação | Endereço |
 |---|---|---|
-| Esquema com a camada analítica | catálogo `workspace`, esquema `passos_magicos` (8 tabelas/views) | https://<WORKSPACE>.cloud.databricks.com/explore/data/workspace/passos_magicos?o=<ORG> |
+| Esquema com a camada analítica | catálogo `workspace`, esquema `passos_magicos` (tabela prata e 9 views) | https://<WORKSPACE>.cloud.databricks.com/explore/data/workspace/passos_magicos?o=<ORG> |
 | Tabela prata | `workspace.passos_magicos.silver_aluno_ano` | no esquema acima |
-| Views ouro | `gold_aluno_ano`, `gold_kpis_ano_fase`, `gold_defasagem_ano_fase`, `gold_kpis_ano`, `gold_trajetoria`, `gold_variacao_anual`, `gold_transicao_pedra` | no esquema acima |
+| Views ouro | `gold_aluno_ano`, `gold_kpis_ano_fase`, `gold_defasagem_ano_fase`, `gold_kpis_ano`, `gold_trajetoria`, `gold_variacao_anual`, `gold_transicao_pedra`, `gold_dim_aluno`, `gold_de_para_ra_2025` | no esquema acima |
 | Dashboard publicado | "Passos Mágicos — Painel Executivo", id `01f1fd4d89361f8eabb7f26b6c192b93` | https://<WORKSPACE>.cloud.databricks.com/dashboardsv3/01f1fd4d89361f8eabb7f26b6c192b93/published?o=<ORG> |
 | Dashboard (rascunho, edição) | mesmo id | https://<WORKSPACE>.cloud.databricks.com/sql/dashboardsv3/01f1fd4d89361f8eabb7f26b6c192b93?o=<ORG> |
 | Genie | "Passos Mágicos — Genie (Datathon Fase 5)", id `01f1fd48da9e17f881c1964c7ac4b2eb` | https://<WORKSPACE>.cloud.databricks.com/genie/rooms/01f1fd48da9e17f881c1964c7ac4b2eb?o=<ORG> |
-| Execuções dos benchmarks | run 1 `01f1fd4a0e2c1c20bf516204bf760ef4`; run 2 `01f1fd4af2e3102f936f52703e49faf9` | na aba Benchmark da Genie |
+| Execuções dos benchmarks | run 1 `01f1fd4a0e2c1c20bf516204bf760ef4`; run 2 `01f1fd4af2e3102f936f52703e49faf9`; run 3 `01f1fe1089a9118aa8ff7b250e0a9cc9`; run 4 `01f1fe1204fd1538890c077586defb30` | na aba Benchmark da Genie |
 
 ## 11. Como reproduzir
 
 1. `pip install -r requirements.txt` (Python 3.14 foi o testado).
 2. Baixar `BASE DE DADOS PEDE - DATATHON.xlsx` e `PEDE_ Pontos importantes - 2025.pdf` de https://github.com/FIAP/Pos_Tech_DTAT/tree/main/Fase%205/Datathon para `data/raw/`.
 3. `python src/pede_prep.py` gera a prata e o relatório de qualidade.
-4. `python tests/test_gold_sqlite.py` valida a ouro (8 testes).
-5. `python src/analise.py` gera tabelas e gráficos; `python src/gerar_genie.py` confere benchmarks e exemplos; `python src/gerar_figuras_relatorio.py` e `python src/gerar_relatorio.py` montam o relatório gerencial (o PDF sai do Word); `python src/gerar_apresentacao.py` monta os slides de apoio.
+4. `python tests/test_gold_sqlite.py` valida a ouro (10 testes).
+5. `python src/analise.py` gera tabelas e gráficos; `python src/gerar_genie.py` confere benchmarks e exemplos; `python src/gerar_figuras_relatorio.py` e `python src/gerar_relatorio.py` montam o documento de entrega (o PDF sai do Word, `docs/exportar_documento.ps1`); `python src/gerar_apresentacao.py` monta os slides de apoio.
 6. No Databricks: carregar a prata como tabela, executar `sql/03_gold.sql` e `sql/04_comentarios.sql`, criar a Genie e o dashboard conforme `genie/` e `docs/dashboard.md`.
 
 ### Checklist de entrega
 
-- [ ] Gravar o vídeo (até 5 minutos, com pelo menos uma pessoa do grupo) e colocar o link ou arquivo em `05_VIDEO` e no TXT.
-- [ ] Informar o prazo e os nomes do grupo; incluir os nomes na capa do relatório (`INTEGRANTES` em `src/gerar_relatorio.py`).
+- [ ] Colocar o link (ou o arquivo) do vídeo gravado em `05_VIDEO` e no item 7 do TXT.
+- [x] Nomes do grupo na capa do documento de entrega e no TXT.
 - [ ] Conferir se quem avalia consegue abrir o dashboard e a Genie (a Free Edition não tem link público; as evidências em imagem e o relatório cobrem esse caso).
 - [ ] Enviar `01_ENTREGA_LINKS.txt` no aplicativo da pós.
 
@@ -401,13 +432,13 @@ Workspace Free Edition (conta do grupo). Os links abaixo só abrem para quem tem
 
 ## 13. Limitações
 
-- Quatro anos e 581 a 719 alunos por transição; sem grupo de controle; sem registro de saída (a base só mostra quem fica).
+- Quatro anos e 581 a 723 alunos por transição; sem grupo de controle; sem registro de saída (a base só mostra quem fica).
 - IPV, IPP, IPS e IAA são avaliações, com avaliadores e calibração que mudam entre anos.
-- A estrutura de fases mudou em 2025, o que afeta fase e defasagem; o vínculo dos alunos de 2025 é inferido pelo INDE histórico (747 alunos ligados).
+- A estrutura de fases mudou em 2025, o que afeta fase e defasagem; o vínculo dos alunos de 2025 é inferido pelo INDE histórico, pelo gênero e pela data de nascimento (758 alunos ligados, 753 com confiança alta).
 - Associações não provam causa; os testes estatísticos não foram corrigidos para comparações múltiplas.
 - O modelo preditivo não foi adotado porque não superou o INDE sozinho e há poucos eventos (35, 51 e 71 por transição).
 - A validação da Genie usa 16 perguntas e um juiz automático; vale repetir com perguntas novas.
-- O acesso ao Databricks é restrito ao dono (Free Edition); o relatório e as imagens são a evidência para quem não consegue abrir os links.
+- O acesso ao Databricks é restrito ao dono (Free Edition); o documento de entrega e as imagens são a evidência para quem não consegue abrir os links.
 
 ## Anexo — Lista de siglas
 
